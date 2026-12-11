@@ -199,6 +199,7 @@ body.entered .topbar {
   display: block;
   max-width: 100%;
   height: auto !important;
+  object-fit: contain;
 }
 
 .alphabet-fallback {
@@ -993,6 +994,7 @@ body.bump .section-title .alphabet {
 .mod-dialog {
   width: min(900px, calc(100vw - 24px));
   max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 24px);
   padding: 0;
   color: var(--text);
   background: #120a24;
@@ -1337,3 +1339,161 @@ body.bump .section-title .alphabet {
   flex-shrink: 0;
 }
 
+.mods-layout > * {
+  min-width: 0;
+}
+
+body.mods-page::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(11, 6, 24, 0.45);
+  pointer-events: none;
+}
+
+@media (orientation: portrait) and (min-width: 721px) and (max-width: 1100px) {
+  .title-stage {
+    flex-direction: column;
+    padding-bottom: 0;
+  }
+
+  .title-logo {
+    width: min(640px, 78vw);
+    transform: none;
+  }
+
+  .title-gf {
+    position: static;
+    width: min(420px, 48vw);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  html {
+    scroll-padding-top: 44px;
+  }
+
+  .topbar {
+    padding: 6px 16px;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .brand img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .topnav {
+    flex: 1;
+    min-width: 0;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-size: 15px;
+  }
+
+  .topnav a {
+    flex: none;
+  }
+
+  .title-screen {
+    gap: 6px;
+    padding: 12px max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left));
+  }
+
+  .title-stage {
+    flex-direction: row;
+    gap: 16px;
+    padding-bottom: 0;
+  }
+
+  .title-logo {
+    width: auto;
+    height: 56svh;
+    max-width: 58vw;
+    transform: none;
+  }
+
+  .title-gf {
+    position: static;
+    width: auto;
+    height: 50svh;
+    max-width: 34vw;
+  }
+
+  .tagline {
+    font-size: 14px;
+  }
+
+  .press-start .alphabet {
+    width: auto !important;
+    height: 9svh !important;
+  }
+
+  .menu-screen {
+    padding: 52px 24px 16px;
+  }
+
+  .menu-list {
+    gap: 2px;
+  }
+
+  .menu-item {
+    padding: 2px 14px;
+  }
+
+  .menu-item .alphabet {
+    width: auto !important;
+    height: 11svh !important;
+  }
+
+  .menu-hint {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  .content-section {
+    background-attachment: scroll;
+    padding: 56px max(24px, env(safe-area-inset-right)) 40px max(24px, env(safe-area-inset-left));
+  }
+
+  .section-title .alphabet {
+    width: auto !important;
+    height: 15svh !important;
+  }
+
+  .mods-hero {
+    padding-top: 60px;
+    padding-bottom: 20px;
+  }
+
+  .mods-layout {
+    grid-template-columns: 210px 1fr;
+    gap: 20px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  .mods-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .music-toggle {
+    bottom: 10px;
+    right: max(10px, env(safe-area-inset-right));
+    font-size: 14px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 900px) {
+  .mods-layout {
+    grid-template-columns: 1fr;
+  }
+}
