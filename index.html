@@ -35,7 +35,7 @@
     </nav>
   </header>
 
-  <section id="title" class="screen title-screen" aria-label="Title">
+  <section id="title" class="screen title-screen" data-screen="title" aria-label="Title">
     <div class="title-stage">
       <canvas id="title-logo" class="title-logo" aria-label="MultiSlice"></canvas>
       <canvas id="title-gf" class="title-gf" aria-hidden="true"></canvas>
@@ -44,7 +44,7 @@
     <div id="press-start" class="press-start" data-alphabet="Press Enter to Begin" data-scale="0.6"></div>
   </section>
 
-  <section id="menu" class="screen menu-screen" aria-label="Main menu">
+  <section id="menu" class="screen menu-screen" data-screen="menu" aria-label="Main menu">
     <div id="menu-bg" class="menu-bg" data-asset-bg="ui/main-menu/menu-bg.png"></div>
     <div id="menu-magenta" class="menu-bg magenta" data-asset-bg="ui/main-menu/menu-bg-magenta.png"></div>
     <nav class="menu-list" aria-label="Main menu">
@@ -58,7 +58,7 @@
   </section>
 
   <main>
-    <section id="features" class="content-section" data-asset-bg="ui/main-menu/menu-desat.png">
+    <section id="features" class="content-section" data-screen="features" data-asset-bg="ui/main-menu/menu-desat.png">
       <div class="section-inner">
         <h2 class="section-title" data-alphabet="Features" data-scale="0.8"></h2>
         <div class="grid features-grid">
@@ -90,7 +90,7 @@
       </div>
     </section>
 
-    <section id="download" class="content-section dark">
+    <section id="download" class="content-section dark" data-screen="download">
       <div class="section-inner">
         <h2 class="section-title" data-alphabet="Download" data-scale="0.8"></h2>
         <p class="lead">Get the latest build for your device.</p>
@@ -116,7 +116,7 @@
       </div>
     </section>
 
-    <section id="mods" class="content-section" data-asset-bg="ui/main-menu/menu-desat.png">
+    <section id="mods" class="content-section" data-screen="mods" data-asset-bg="ui/main-menu/menu-desat.png">
       <div class="section-inner">
         <h2 class="section-title" data-alphabet="Mods" data-scale="0.8"></h2>
         <p class="lead">Popular Friday Night Funkin' mods on GameBanana right now.</p>
@@ -125,7 +125,7 @@
       </div>
     </section>
 
-    <section id="community" class="content-section dark">
+    <section id="community" class="content-section dark" data-screen="community">
       <div class="section-inner">
         <h2 class="section-title" data-alphabet="Community" data-scale="0.8"></h2>
         <div class="grid community-grid">
@@ -145,7 +145,7 @@
       </div>
     </section>
 
-    <section id="credits" class="content-section" data-asset-bg="ui/main-menu/menu-desat.png">
+    <section id="credits" class="content-section" data-screen="credits" data-asset-bg="ui/main-menu/menu-desat.png">
       <div class="section-inner">
         <h2 class="section-title" data-alphabet="Credits" data-scale="0.8"></h2>
         <div id="credits-grid" class="credits-grid"></div>

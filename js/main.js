@@ -3,6 +3,11 @@ import { audio } from './audio.js';
 import { listMods } from './gamebanana.js';
 import { escapeHTML, safeUrl, compactNumber } from './util.js';
 import { onBeat, onFrame, observeReveal, startSite } from './site.js';
+import { Screens } from './screens.js';
+import { createBackButton } from './backbutton.js';
+
+let screens = null;
+let resetTitle = () => {};
 
 async function setupTitle() {
   const logoCanvas = document.getElementById('title-logo');
@@ -43,11 +48,16 @@ function setupEnter() {
   const title = document.getElementById('title');
   const flash = document.getElementById('flash');
   const prompt = document.getElementById('press-start');
-  let entered = false;
+  let entering = false;
+
+  resetTitle = () => {
+    entering = false;
+    prompt.classList.remove('pressed');
+  };
 
   const enter = () => {
-    if (entered) return;
-    entered = true;
+    if (entering || screens.state !== 'title') return;
+    entering = true;
     audio.unlock();
     audio.play('confirm', 0.7);
     prompt.classList.add('pressed');
@@ -55,23 +65,17 @@ function setupEnter() {
     void flash.offsetWidth;
     flash.classList.add('active');
     setTimeout(() => {
-      document.body.classList.add('entered');
-      document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+      if (screens.state === 'title') screens.go('menu', { instant: true });
     }, 650);
   };
 
   title.addEventListener('click', enter);
   window.addEventListener('keydown', (event) => {
-    if ((event.key === 'Enter' || event.key === ' ') && !entered && isInView(title)) {
+    if ((event.key === 'Enter' || event.key === ' ') && screens.state === 'title') {
       event.preventDefault();
       enter();
     }
   });
-}
-
-function isInView(element) {
-  const rect = element.getBoundingClientRect();
-  return rect.bottom > window.innerHeight * 0.4 && rect.top < window.innerHeight * 0.6;
 }
 
 function setupMenu() {
@@ -107,7 +111,7 @@ function setupMenu() {
       for (const item of items) item.classList.remove('chosen', 'faded');
       busy = false;
       const target = items[selected].getAttribute('href');
-      if (target?.startsWith('#')) document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
+      if (target?.startsWith('#')) screens.go(target.slice(1));
       else if (target) window.open(target, '_blank', 'noopener');
     }, 1000);
   };
@@ -123,7 +127,7 @@ function setupMenu() {
   });
 
   window.addEventListener('keydown', (event) => {
-    if (!isInView(menu) || busy) return;
+    if (screens.state !== 'menu' || busy) return;
     if (event.key === 'ArrowDown' || event.key === 's') {
       event.preventDefault();
       select(selected + 1);
@@ -137,15 +141,6 @@ function setupMenu() {
   });
 
   select(0, false);
-
-  const background = document.getElementById('menu-bg');
-  const onScroll = () => {
-    const rect = menu.getBoundingClientRect();
-    const progress = Math.max(-1, Math.min(1, rect.top / window.innerHeight));
-    background.style.transform = `translateY(${progress * -40}px) scale(1.15)`;
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
 }
 
 async function loadJson(path) {
@@ -201,7 +196,31 @@ async function setupCredits() {
   }
 }
 
+function setupScreens() {
+  const backButton = createBackButton(() => screens.back());
+  screens = new Screens({
+    onChange: (name) => {
+      document.body.classList.toggle('entered', name !== 'title');
+      backButton.setVisible(name !== 'title');
+      if (name === 'title') resetTitle();
+      observeReveal();
+    }
+  });
+
+  window.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' && event.key !== 'Backspace') return;
+    if (event.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    if (document.querySelector('dialog[open], .maintenance-screen.visible')) return;
+    if (!screens.parent()) return;
+    event.preventDefault();
+    audio.unlock();
+    audio.play('cancel', 0.6);
+    screens.back();
+  });
+}
+
 if (window.matchMedia('(pointer: coarse)').matches) document.getElementById('press-start').dataset.alphabet = 'Tap to Begin';
+setupScreens();
 startSite();
 setupTitle();
 setupEnter();

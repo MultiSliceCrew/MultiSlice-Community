@@ -1603,3 +1603,56 @@ html.in-maintenance body {
 .maintenance-retry[hidden] {
   display: none;
 }
+
+[data-screen][hidden] {
+  display: none !important;
+}
+
+.content-section[data-screen] {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+body[data-screen] .footer {
+  display: none;
+}
+
+body.in-section .footer {
+  display: block;
+}
+
+.screen-wipe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 140vh;
+  z-index: 90;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.screen-wipe.cover {
+  visibility: visible;
+  pointer-events: auto;
+  background: linear-gradient(to bottom, #000 70%, transparent);
+  animation: wipe-cover 0.32s linear forwards;
+}
+
+.screen-wipe.reveal {
+  visibility: visible;
+  pointer-events: auto;
+  background: linear-gradient(to bottom, transparent, #000 30%);
+  animation: wipe-reveal 0.32s linear forwards;
+}
+
+@keyframes wipe-cover {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes wipe-reveal {
+  from { transform: translateY(-30%); }
+  to { transform: translateY(100%); }
+}
+
