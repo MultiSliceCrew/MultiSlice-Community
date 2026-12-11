@@ -1656,3 +1656,77 @@ body.in-section .footer {
   to { transform: translateY(100%); }
 }
 
+.back-button {
+  position: fixed;
+  left: max(10px, env(safe-area-inset-left));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  z-index: 65;
+  display: none;
+  width: 112px;
+  padding: 0;
+  color: var(--text);
+  background: none;
+  border: 0;
+  opacity: 0.45;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.4s ease-out;
+}
+
+.back-button canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.back-button.held {
+  opacity: 1;
+  transition: none;
+}
+
+.back-button.fallback {
+  width: 64px;
+  height: 64px;
+  font-size: 36px;
+  background: var(--purple-dark);
+  border: 3px solid #000;
+  border-radius: 50%;
+}
+
+.back-button.fallback canvas {
+  display: none;
+}
+
+.back-button:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+@media (pointer: coarse) {
+  .back-button {
+    display: block;
+  }
+
+  .content-section[data-screen],
+  .mods-layout {
+    padding-bottom: 130px;
+  }
+
+  .footer {
+    padding-bottom: 130px;
+  }
+}
+
+.back-button[hidden] {
+  display: none !important;
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .back-button {
+    width: 84px;
+  }
+}

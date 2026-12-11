@@ -3,6 +3,7 @@ import { mountAlphabet, updateAlphabet } from './alphabet.js';
 import { audio } from './audio.js';
 import { setupInstall } from './install.js';
 import { mountGalaxy, pulseGalaxy, updateGalaxy } from './galaxy.js';
+import { updateBackButton } from './backbutton.js';
 
 const frameListeners = new Set();
 const beatListeners = new Set();
@@ -78,6 +79,7 @@ function startLoop() {
       document.body.classList.add('bump');
     }
     updateGalaxy(delta);
+    updateBackButton(delta);
     for (const listener of frameListeners) listener(delta);
     updateAlphabet(delta);
     requestAnimationFrame(frame);

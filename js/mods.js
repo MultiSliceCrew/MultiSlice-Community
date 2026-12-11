@@ -4,6 +4,7 @@ import { LINKS } from './config.js';
 import { showHint } from './install.js';
 import { compactNumber, escapeHTML, fileSize, safeUrl, sanitizeHTML, timeAgo } from './util.js';
 import { observeReveal, startSite } from './site.js';
+import { createBackButton } from './backbutton.js';
 
 const state = {
   category: null,
@@ -265,6 +266,7 @@ async function openMod(id) {
   writeHash(id);
   dialogBody.innerHTML = '<div class="dialog-loading" data-alphabet="Loading" data-scale="0.6"></div>';
   if (!dialog.open) dialog.showModal();
+  backButton.mountIn(dialog);
   const { mountAlphabet } = await import('./alphabet.js');
   mountAlphabet(dialogBody);
 
@@ -296,11 +298,16 @@ async function openMod(id) {
   }
 }
 
-function closeMod() {
+function closeMod(sound = true) {
   if (!dialog.open) return;
-  audio.play('cancel', 0.5);
+  if (sound) audio.play('cancel', 0.5);
   dialog.close();
 }
+
+const backButton = createBackButton(() => {
+  if (dialog.open) closeMod(false);
+  else location.assign('./#mods');
+});
 
 async function setupPicks() {
   const section = document.getElementById('picks');
@@ -389,7 +396,10 @@ function setupEvents() {
       for (const other of dialog.querySelectorAll('.gallery-thumb')) other.classList.toggle('active', other === thumb);
     }
   });
-  dialog.addEventListener('close', () => writeHash());
+  dialog.addEventListener('close', () => {
+    writeHash();
+    backButton.mountIn(document.body);
+  });
   dialog.addEventListener('click', (event) => {
     if (event.target.closest('[data-install-link]')) onInstallClick();
   });

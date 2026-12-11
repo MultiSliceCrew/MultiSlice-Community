@@ -27,6 +27,8 @@ const SHELL_FILES = [
   'js/install.js',
   'js/galaxy.js',
   'js/update.js',
+  'js/screens.js',
+  'js/backbutton.js',
   'data/mods.json',
   'data/credits.json',
   'icons/icon-192.png',

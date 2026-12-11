@@ -24,6 +24,8 @@
     import { mountAlphabet, updateAlphabet } from './js/alphabet.js';
     import { setupInstall } from './js/install.js';
     import { mountGalaxy, updateGalaxy } from './js/galaxy.js';
+    import { createBackButton, updateBackButton } from './js/backbutton.js';
+    createBackButton(() => location.assign('./'));
     mountGalaxy();
     setupInstall();
     mountAlphabet();
@@ -31,6 +33,7 @@
     const frame = (now) => {
       const delta = Math.min(0.1, (now - last) / 1000);
       updateGalaxy(delta);
+      updateBackButton(delta);
       updateAlphabet(delta);
       last = now;
       requestAnimationFrame(frame);
