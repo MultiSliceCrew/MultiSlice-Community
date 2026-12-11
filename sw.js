@@ -1,0 +1,106 @@
+const VERSION = 'multislice-v1';
+const SHELL = `${VERSION}-shell`;
+const ASSETS = `${VERSION}-assets`;
+const API = `${VERSION}-api`;
+const ASSET_LIMIT = 200;
+const API_LIMIT = 80;
+
+const SHELL_FILES = [
+  './',
+  'index.html',
+  'mods.html',
+  '404.html',
+  'offline.html',
+  'manifest.webmanifest',
+  'favicon.ico',
+  'css/style.css',
+  'js/config.js',
+  'js/atlas.js',
+  'js/alphabet.js',
+  'js/audio.js',
+  'js/site.js',
+  'js/main.js',
+  'js/mods.js',
+  'js/gamebanana.js',
+  'js/util.js',
+  'js/install.js',
+  'data/mods.json',
+  'data/credits.json',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/favicon-32.png',
+  'icons/apple-touch-icon.png'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(SHELL).then((cache) => cache.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((key) => !key.startsWith(VERSION)).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
+});
+
+async function trim(cacheName, limit) {
+  const cache = await caches.open(cacheName);
+  const keys = await cache.keys();
+  for (const key of keys.slice(0, Math.max(0, keys.length - limit))) await cache.delete(key);
+}
+
+async function networkFirst(request, cacheName, fallback) {
+  const cache = await caches.open(cacheName);
+  try {
+    const response = await fetch(request);
+    if (response.ok) cache.put(request, response.clone());
+    return response;
+  } catch {
+    return (await cache.match(request, { ignoreSearch: request.mode === 'navigate' })) ?? (fallback ? caches.match(fallback) : Response.error());
+  }
+}
+
+async function staleWhileRevalidate(request, cacheName, limit) {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(request);
+  const network = fetch(request)
+    .then((response) => {
+      if (response.ok || response.type === 'opaque') {
+        cache.put(request, response.clone()).then(() => trim(cacheName, limit));
+      }
+      return response;
+    })
+    .catch(() => cached ?? Response.error());
+  return cached ?? network;
+}
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+
+  if (request.mode === 'navigate') {
+    event.respondWith(networkFirst(request, SHELL, 'offline.html'));
+    return;
+  }
+
+  if (url.origin === self.location.origin) {
+    event.respondWith(networkFirst(request, SHELL));
+    return;
+  }
+
+  if (url.hostname === 'cdn.jsdelivr.net' || url.hostname === 'images.gamebanana.com') {
+    if (request.headers.has('range')) return;
+    event.respondWith(staleWhileRevalidate(request, ASSETS, ASSET_LIMIT));
+    return;
+  }
+
+  if (url.hostname === 'gamebanana.com' && url.pathname.startsWith('/apiv11/')) {
+    event.respondWith(networkFirst(request, API).then(async (response) => {
+      trim(API, API_LIMIT);
+      return response;
+    }));
+  }
+});

@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "MultiSlice",
+  "short_name": "MultiSlice",
+  "description": "A Friday Night Funkin' engine for every platform and every mod. Download builds and browse mods.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#0b0618",
+  "theme_color": "#1a0d33",
+  "lang": "en",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Browse mods", "short_name": "Mods", "url": "mods.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Download MultiSlice", "short_name": "Download", "url": "./#download", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

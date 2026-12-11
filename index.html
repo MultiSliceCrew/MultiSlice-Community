@@ -5,10 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MultiSlice — A Friday Night Funkin' Engine</title>
   <meta name="description" content="MultiSlice is a Friday Night Funkin' engine built on V-Slice, with mobile ports, many scripting languages, editors and support for Psych and Codename mods.">
-  <meta name="theme-color" content="#9B4DE0">
+  <meta name="theme-color" content="#1a0d33">
   <meta property="og:title" content="MultiSlice">
   <meta property="og:description" content="A Friday Night Funkin' engine for every platform and every mod.">
   <meta property="og:type" content="website">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MultiSlice">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
 </head>
@@ -16,13 +24,14 @@
   <div id="flash" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a class="brand" href="#title">MultiSlice</a>
+    <a class="brand" href="#title"><img src="icons/icon-192.png" alt="" width="30" height="30">MultiSlice</a>
     <nav class="topnav" aria-label="Sections">
       <a href="#features">Features</a>
       <a href="#download">Download</a>
       <a href="mods.html">Mods</a>
       <a href="#community">Community</a>
       <a href="#credits">Credits</a>
+      <button class="install-button" type="button" data-install hidden>Install app</button>
     </nav>
   </header>
 
@@ -102,6 +111,7 @@
             <span class="platform">iOS</span><span class="arch">IPA</span>
           </a>
         </div>
+        <p class="center"><button class="button" type="button" data-install hidden>Install this site as an app</button></p>
         <p class="note">Want the newest changes? Try a nightly build from <a data-link="actions" href="#" target="_blank" rel="noopener">GitHub Actions</a>, or build it yourself from the <a data-link="github" href="#" target="_blank" rel="noopener">source code</a>.</p>
       </div>
     </section>

@@ -14,6 +14,14 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000. Opening `index.html` as a file won't work, because the scripts are modules.
 
+## App
+
+The site can be installed as an app (PWA) on Android, iOS, Windows, macOS, Linux and ChromeOS. The "Install app" button shows up in browsers that support it; on iOS it explains how to use "Add to Home Screen".
+
+`sw.js` keeps the site working offline: pages and scripts come from the network first and fall back to the copy saved last time, the FNF assets and mod images are saved as they are used, and the last GameBanana answers stay available. When a file in the site changes in a way the cache must forget, raise `VERSION` in `sw.js`.
+
+The icons in `icons/` come from the MultiSlice planet logo.
+
 ## Structure
 
 | Path | What it is |
@@ -29,6 +37,9 @@ Then open http://localhost:8000. Opening `index.html` as a file won't work, beca
 | `js/main.js` | The home page |
 | `js/gamebanana.js` | Talks to the GameBanana API (Friday Night Funkin' is game 8694) |
 | `js/mods.js` | The mod browser |
+| `js/install.js` | Registers the service worker and shows the install button |
+| `sw.js` | The service worker: offline pages and caching |
+| `manifest.webmanifest` | The app's name, icons, colors and shortcuts |
 | `js/util.js` | Escaping, safe links and HTML cleaning for mod descriptions |
 | `data/mods.json` | Mods picked by the MultiSlice team, shown at the top of the mod browser |
 | `data/credits.json` | People shown in the Credits section |

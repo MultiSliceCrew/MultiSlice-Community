@@ -1196,3 +1196,64 @@ body.bump .section-title .alphabet {
     gap: 14px;
   }
 }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand img {
+  width: 30px;
+  height: 30px;
+}
+
+.install-button {
+  flex: none;
+  font: inherit;
+  font-size: 15px;
+  padding: 3px 12px;
+  color: #000;
+  background: var(--yellow);
+  border: 2px solid #000;
+  border-radius: 6px;
+  box-shadow: 2px 2px 0 #000;
+  cursor: pointer;
+}
+
+.install-button[hidden] {
+  display: none;
+}
+
+.install-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 72px;
+  z-index: 80;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  color: var(--text);
+  background: var(--purple-dark);
+  border: 3px solid #000;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 #000;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.install-hint.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (display-mode: standalone) {
+  .topbar {
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+
+  .music-toggle {
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}

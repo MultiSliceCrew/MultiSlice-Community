@@ -1,6 +1,7 @@
 import { LINKS, asset } from './config.js';
 import { mountAlphabet, updateAlphabet } from './alphabet.js';
 import { audio } from './audio.js';
+import { setupInstall } from './install.js';
 
 const frameListeners = new Set();
 const beatListeners = new Set();
@@ -87,6 +88,7 @@ export function startSite() {
   mountAlphabet();
   setupMusicButton();
   observeReveal();
+  setupInstall();
   startLoop();
   window.addEventListener('pointerdown', () => audio.unlock(), { once: true });
   const year = document.getElementById('year');
