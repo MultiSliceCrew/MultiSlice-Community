@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mods — MultiSlice</title>
+  <meta name="description" content="Browse Friday Night Funkin' mods from GameBanana by category, and find mods picked by the MultiSlice team.">
+  <meta name="theme-color" content="#9B4DE0">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/mods.js"></script>
+</head>
+<body class="entered mods-page">
+  <header class="topbar">
+    <a class="brand" href="./">MultiSlice</a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="./#features">Features</a>
+      <a href="./#download">Download</a>
+      <a href="mods.html" aria-current="page">Mods</a>
+      <a href="./#community">Community</a>
+      <a href="./#credits">Credits</a>
+    </nav>
+  </header>
+
+  <section class="mods-hero" data-asset-bg="ui/main-menu/menu-bg-magenta.png">
+    <div class="mods-hero-inner">
+      <h1 class="section-title" data-alphabet="Mods" data-scale="1"></h1>
+      <p class="lead">Friday Night Funkin' mods from GameBanana, plus the ones the MultiSlice team picked.</p>
+      <form id="mod-search" class="mod-search" role="search">
+        <input id="mod-search-input" type="search" placeholder="Search mods..." aria-label="Search mods" autocomplete="off">
+        <button class="button" type="submit">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <main class="mods-layout">
+    <aside class="mods-sidebar" aria-label="Categories">
+      <h2>Categories</h2>
+      <div id="category-list" class="category-list">
+        <button class="category-button skeleton" type="button" disabled>Loading...</button>
+      </div>
+    </aside>
+
+    <section class="mods-content">
+      <div id="picks" class="picks" hidden>
+        <h2 class="row-title">Picked by MultiSlice</h2>
+        <div id="picks-grid" class="grid mod-grid"></div>
+      </div>
+
+      <div class="mods-toolbar">
+        <h2 id="list-title" class="row-title">All Mods</h2>
+        <div class="toolbar-controls">
+          <div id="subcategory-list" class="chip-row" hidden></div>
+          <label class="select">
+            <span>Sort</span>
+            <select id="sort-select" aria-label="Sort mods"></select>
+          </label>
+        </div>
+      </div>
+
+      <div id="mod-grid" class="grid mod-grid" aria-live="polite"></div>
+      <p id="mod-status" class="empty" hidden></p>
+      <div class="center">
+        <button id="load-more" class="button" type="button" hidden>Load more</button>
+      </div>
+      <p class="note">Mods are listed with the <a href="https://gamebanana.com/games/8694" target="_blank" rel="noopener">GameBanana</a> API. MultiSlice doesn't host or check them.</p>
+    </section>
+  </main>
+
+  <dialog id="mod-dialog" class="mod-dialog" aria-labelledby="mod-dialog-title">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <div id="mod-dialog-body"></div>
+  </dialog>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> MultiSlice Crew.</p>
+    <p class="disclaimer">Friday Night Funkin' and its art, music and sounds belong to The Funkin' Crew Inc. Mods belong to their creators. MultiSlice is a fan-made project and is not made or endorsed by them.</p>
+  </footer>
+
+  <button id="music-toggle" class="music-toggle" type="button" aria-pressed="true">♪ Music: On</button>
+</body>
+</html>

@@ -19,27 +19,44 @@ Then open http://localhost:8000. Opening `index.html` as a file won't work, beca
 | Path | What it is |
 | --- | --- |
 | `index.html` | The page: title screen, main menu and the sections |
+| `mods.html` | The mod browser: GameBanana categories, search, sorting and mod pages |
 | `css/style.css` | Styles |
 | `js/config.js` | Links, the assets address, the menu music and sounds |
 | `js/atlas.js` | Loads Sparrow atlases (`.png` + `.xml`) and plays their animations on a canvas |
 | `js/alphabet.js` | Draws text with the FNF bold alphabet. Use `data-alphabet="Text"` on any element |
 | `js/audio.js` | Menu music, sounds and the beat |
-| `js/main.js` | Puts it all together |
-| `data/mods.json` | Mods shown in the Mods section |
+| `js/site.js` | What every page shares: links, music button, beat, reveal |
+| `js/main.js` | The home page |
+| `js/gamebanana.js` | Talks to the GameBanana API (Friday Night Funkin' is game 8694) |
+| `js/mods.js` | The mod browser |
+| `js/util.js` | Escaping, safe links and HTML cleaning for mod descriptions |
+| `data/mods.json` | Mods picked by the MultiSlice team, shown at the top of the mod browser |
 | `data/credits.json` | People shown in the Credits section |
 
-## Adding a mod
+## Mods
 
-Add an entry to `data/mods.json`:
+The mod browser reads GameBanana live: its categories, subcategories, search, sorting and each mod's page with screenshots, files and credits. Results are kept for 10 minutes in the browser so GameBanana isn't asked again on every click. Mod descriptions are cleaned before they are shown.
+
+Links can open a category, a search or a mod directly, like `mods.html#cat=43771&sort=newest` or `mods.html#mod=666603`.
+
+### Picking a mod
+
+Add it to `data/mods.json` by its GameBanana id:
+
+```json
+[
+  { "gamebanana": 666603 }
+]
+```
+
+A mod that isn't on GameBanana can be added by hand:
 
 ```json
 {
   "name": "My Mod",
   "author": "Me",
-  "description": "What the mod is about.",
-  "url": "https://gamebanana.com/mods/000000",
-  "icon": "https://example.com/icon.png",
-  "tags": ["Psych", "Mobile"]
+  "url": "https://example.com/my-mod",
+  "icon": "https://example.com/icon.png"
 }
 ```
 

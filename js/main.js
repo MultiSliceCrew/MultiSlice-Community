@@ -1,32 +1,8 @@
-import { LINKS, asset } from './config.js';
 import { Atlas, AnimatedSprite } from './atlas.js';
-import { mountAlphabet, updateAlphabet } from './alphabet.js';
 import { audio } from './audio.js';
-
-const sprites = [];
-const beatListeners = [];
-let lastBeat = -1;
-
-function onBeat(listener) {
-  beatListeners.push(listener);
-}
-
-function applyAssetImages() {
-  for (const element of document.querySelectorAll('[data-asset-bg]')) {
-    element.style.backgroundImage = `url("${asset(element.dataset.assetBg)}")`;
-  }
-  for (const image of document.querySelectorAll('img[data-asset]')) {
-    image.src = asset(image.dataset.asset);
-  }
-}
-
-function applyLinks() {
-  for (const link of document.querySelectorAll('[data-link]')) {
-    const url = LINKS[link.dataset.link];
-    if (url) link.href = url;
-    else link.closest('[data-optional]')?.remove();
-  }
-}
+import { listMods } from './gamebanana.js';
+import { escapeHTML, safeUrl, compactNumber } from './util.js';
+import { onBeat, onFrame, observeReveal, startSite } from './site.js';
 
 async function setupTitle() {
   const logoCanvas = document.getElementById('title-logo');
@@ -36,7 +12,7 @@ async function setupTitle() {
     const logoAtlas = await Atlas.load('ui/title/logo-bumpin');
     const logo = new AnimatedSprite(logoCanvas, logoAtlas, { bump: logoAtlas.animation('logo bumpin') });
     logo.play('bump');
-    sprites.push(logo);
+    onFrame((delta) => logo.update(delta));
     onBeat(() => logo.play('bump'));
   } catch {
     logoCanvas.replaceWith(Object.assign(document.createElement('h1'), { className: 'title-fallback', textContent: 'MultiSlice' }));
@@ -53,7 +29,7 @@ async function setupTitle() {
     });
     let danceLeft = true;
     gf.play('danceRight');
-    sprites.push(gf);
+    onFrame((delta) => gf.update(delta));
     onBeat(() => {
       danceLeft = !danceLeft;
       gf.play(danceLeft ? 'danceLeft' : 'danceRight');
@@ -91,7 +67,6 @@ function setupEnter() {
       enter();
     }
   });
-  window.addEventListener('pointerdown', () => audio.unlock(), { once: true });
 }
 
 function isInView(element) {
@@ -173,31 +148,6 @@ function setupMenu() {
   onScroll();
 }
 
-function setupMusicButton() {
-  const button = document.getElementById('music-toggle');
-  button.addEventListener('click', () => {
-    audio.unlock();
-    audio.toggle();
-  });
-  audio.onChange((enabled) => {
-    button.setAttribute('aria-pressed', String(enabled));
-    button.textContent = enabled ? '♪ Music: On' : '♪ Music: Off';
-  });
-}
-
-function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-}
-
-function safeUrl(value) {
-  try {
-    const url = new URL(value, location.href);
-    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
-  } catch {
-    return '';
-  }
-}
-
 async function loadJson(path) {
   const response = await fetch(path);
   if (!response.ok) throw new Error(`Could not load ${path}`);
@@ -207,30 +157,24 @@ async function loadJson(path) {
 async function setupMods() {
   const grid = document.getElementById('mods-grid');
   try {
-    const mods = await loadJson('data/mods.json');
-    if (mods.length === 0) {
-      grid.innerHTML = '<p class="empty">No mods yet. Be the first to submit one!</p>';
-      return;
-    }
-    grid.innerHTML = mods
-      .map((mod) => {
-        const url = safeUrl(mod.url);
-        const icon = mod.icon ? `<img src="${escapeHTML(safeUrl(mod.icon))}" alt="" loading="lazy">` : '<div class="mod-icon-placeholder">?</div>';
-        const tags = (mod.tags ?? []).map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`).join('');
-        return `<article class="card mod-card">
-          ${icon}
-          <div>
+    const { mods } = await listMods({ sort: 'popular' });
+    const picks = mods.filter((mod) => mod.image).slice(0, 6);
+    if (picks.length === 0) throw new Error('No mods');
+    grid.innerHTML = picks
+      .map(
+        (mod) => `<a class="card mod-tile reveal" href="mods.html#mod=${mod.id}">
+          <div class="mod-thumb"><img src="${escapeHTML(safeUrl(mod.image))}" alt="" loading="lazy"></div>
+          <div class="mod-info">
             <h3>${escapeHTML(mod.name)}</h3>
             <p class="by">by ${escapeHTML(mod.author)}</p>
-            <p>${escapeHTML(mod.description)}</p>
-            <div class="tags">${tags}</div>
-            ${url ? `<a class="button small" href="${escapeHTML(url)}" target="_blank" rel="noopener">Get it</a>` : ''}
+            <p class="stats"><span>♥ ${compactNumber(mod.likes)}</span><span>👁 ${compactNumber(mod.views)}</span></p>
           </div>
-        </article>`;
-      })
+        </a>`
+      )
       .join('');
+    observeReveal(grid);
   } catch {
-    grid.innerHTML = '<p class="empty">Could not load the mod list.</p>';
+    grid.innerHTML = '<p class="empty">Could not reach GameBanana right now. <a href="mods.html">Open the mod browser</a>.</p>';
   }
 }
 
@@ -257,52 +201,10 @@ async function setupCredits() {
   }
 }
 
-function setupReveal() {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      }
-    },
-    { threshold: 0.15 }
-  );
-  for (const element of document.querySelectorAll('.reveal')) observer.observe(element);
-}
-
-function loop() {
-  let last = performance.now();
-  const frame = (now) => {
-    const delta = Math.min(0.1, (now - last) / 1000);
-    last = now;
-    const beat = Math.floor(audio.beat);
-    if (beat !== lastBeat) {
-      lastBeat = beat;
-      for (const listener of beatListeners) listener(beat);
-      document.documentElement.style.setProperty('--beat', String(beat % 2));
-      document.body.classList.remove('bump');
-      void document.body.offsetWidth;
-      document.body.classList.add('bump');
-    }
-    for (const sprite of sprites) sprite.update(delta);
-    updateAlphabet(delta);
-    requestAnimationFrame(frame);
-  };
-  requestAnimationFrame(frame);
-}
-
 if (window.matchMedia('(pointer: coarse)').matches) document.getElementById('press-start').dataset.alphabet = 'Tap to Begin';
-applyAssetImages();
-applyLinks();
-mountAlphabet();
+startSite();
 setupTitle();
 setupEnter();
 setupMenu();
-setupMusicButton();
 setupMods();
 setupCredits();
-setupReveal();
-loop();
-document.getElementById('year').textContent = String(new Date().getFullYear());
