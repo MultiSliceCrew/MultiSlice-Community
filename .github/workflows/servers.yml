@@ -1,0 +1,64 @@
+name: Servers index
+
+on:
+  discussion:
+  discussion_comment:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  discussions: read
+
+concurrency:
+  group: servers-index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build the index
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+        run: node tools/servers-index.mjs > "$RUNNER_TEMP/servers.json"
+
+      - name: Publish to the servers-data branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -e
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${REPOSITORY}.git"
+          out="$RUNNER_TEMP/out"
+          mkdir -p "$out"
+          cd "$out"
+          git init -q
+          if git fetch -q --depth 1 "$remote" servers-data 2>/dev/null; then
+            git show FETCH_HEAD:servers.json > old.json 2>/dev/null || true
+            if [ -f old.json ] && node -e '
+              const fs = require("fs");
+              const strip = (f) => { const d = JSON.parse(fs.readFileSync(f, "utf8")); delete d.generated; return JSON.stringify(d); };
+              process.exit(strip("old.json") === strip(process.argv[1]) ? 0 : 1);
+            ' "$RUNNER_TEMP/servers.json"; then
+              echo "No changes"
+              exit 0
+            fi
+            rm -f old.json
+          fi
+          git checkout -q --orphan servers-data
+          cp "$RUNNER_TEMP/servers.json" servers.json
+          git add servers.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Update the servers index"
+          git push -q -f "$remote" servers-data
