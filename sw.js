@@ -10,6 +10,7 @@ const SHELL_FILES = [
   './',
   'index.html',
   'mods.html',
+  'servers.html',
   '404.html',
   'offline.html',
   'manifest.webmanifest',
@@ -29,6 +30,8 @@ const SHELL_FILES = [
   'js/update.js',
   'js/screens.js',
   'js/backbutton.js',
+  'js/servers.js',
+  'css/giscus.css',
   'data/mods.json',
   'data/credits.json',
   'icons/icon-192.png',
@@ -100,6 +103,11 @@ self.addEventListener('fetch', (event) => {
   if (url.hostname === 'cdn.jsdelivr.net' || url.hostname === 'images.gamebanana.com') {
     if (request.headers.has('range')) return;
     event.respondWith(staleWhileRevalidate(request, ASSETS, ASSET_LIMIT));
+    return;
+  }
+
+  if (url.hostname === 'raw.githubusercontent.com' && url.pathname.endsWith('/servers.json')) {
+    event.respondWith(networkFirst(request, API));
     return;
   }
 

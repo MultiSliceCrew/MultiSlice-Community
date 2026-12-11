@@ -1,0 +1,62 @@
+@import url('https://giscus.app/themes/dark_dimmed.css');
+
+@font-face {
+  font-family: 'Funkin Options';
+  src: url('https://cdn.jsdelivr.net/gh/MultiSliceCrew/multi.assets@multislice/ui/fonts/FunkinOptions.otf') format('opentype');
+  font-display: swap;
+}
+
+main {
+  --color-fg-default: #f6efff;
+  --color-fg-muted: #c4b5e6;
+  --color-fg-subtle: #9d8cc4;
+  --color-canvas-default: #120a24;
+  --color-canvas-overlay: #1a0d33;
+  --color-canvas-inset: #0b0618;
+  --color-canvas-subtle: #1a0f33;
+  --color-border-default: #000;
+  --color-border-muted: #2e1d55;
+  --color-neutral-muted: rgba(155, 77, 224, 0.25);
+  --color-accent-fg: #fdd835;
+  --color-accent-emphasis: #9b4de0;
+  --color-accent-muted: rgba(155, 77, 224, 0.5);
+  --color-accent-subtle: rgba(155, 77, 224, 0.18);
+  --color-btn-text: #f6efff;
+  --color-btn-bg: #3a1f6e;
+  --color-btn-border: #000;
+  --color-btn-hover-bg: #4b2a8c;
+  --color-btn-hover-border: #000;
+  --color-btn-active-bg: #2a1450;
+  --color-btn-selected-bg: #2a1450;
+  --color-btn-primary-text: #000;
+  --color-btn-primary-bg: #fdd835;
+  --color-btn-primary-border: #000;
+  --color-btn-primary-hover-bg: #ffe25c;
+  --color-btn-primary-hover-border: #000;
+  --color-btn-primary-selected-bg: #f4c20d;
+  --color-btn-primary-disabled-text: rgba(0, 0, 0, 0.5);
+  --color-btn-primary-disabled-bg: #a8922a;
+  --color-btn-primary-disabled-border: #000;
+  --color-action-list-item-default-hover-bg: rgba(155, 77, 224, 0.2);
+  --color-segmented-control-bg: #0b0618;
+  --color-segmented-control-button-bg: #3a1f6e;
+  --color-segmented-control-button-selected-border: #9b4de0;
+  font-family: 'Funkin Options', -apple-system, 'Segoe UI', sans-serif;
+}
+
+main .gsc-comment-box,
+main .gsc-comment > div,
+main .gsc-reply-box {
+  border-width: 3px;
+  border-radius: 10px;
+}
+
+main .gsc-comment-box-textarea,
+main .markdown,
+main .gsc-comment-content {
+  font-family: -apple-system, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+}
+
+main .btn-primary {
+  box-shadow: 2px 2px 0 #000;
+}

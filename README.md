@@ -86,6 +86,16 @@ A mod that isn't on GameBanana can be added by hand:
 }
 ```
 
+## Servers
+
+`servers.html` is a forum built on GitHub Discussions. Each discussion category is a server, and each discussion is a topic.
+
+- `.github/workflows/servers.yml` runs `tools/servers-index.mjs` when a discussion changes and every 30 minutes. It publishes `servers.json` to the `servers-data` branch, and the page reads it from `raw.githubusercontent.com`.
+- Topics open inside the site with [giscus](https://giscus.app), which shows the replies and lets people answer or start a topic after signing in with GitHub. `css/giscus.css` is the MultiSlice theme for it.
+- Announcements and Polls only list topics. New topics can't be started there from the site.
+
+To set it up: turn on Discussions in the repository settings, add the categories you want as servers, install the [giscus app](https://github.com/apps/giscus) on this repository, then run the "Servers index" workflow once from the Actions tab.
+
 ## Links
 
 The Discord card only shows once `discord` is set in `js/config.js`.

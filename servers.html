@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Servers — MultiSlice</title>
+  <meta name="description" content="Talk with the MultiSlice community: servers for mods, help, bugs and more.">
+  <meta name="theme-color" content="#1a0d33">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="MultiSlice">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/servers.js"></script>
+</head>
+<body class="entered mods-page servers-page">
+  <header class="topbar">
+    <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="30" height="30">MultiSlice</a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="./#features">Features</a>
+      <a href="./#download">Download</a>
+      <a href="mods.html">Mods</a>
+      <a href="servers.html" aria-current="page">Servers</a>
+      <a href="./#community">Community</a>
+      <a href="./#credits">Credits</a>
+      <button class="install-button" type="button" data-install hidden>Install app</button>
+    </nav>
+  </header>
+
+  <section class="mods-hero" data-asset-bg="ui/main-menu/menu-desat.png">
+    <div class="mods-hero-inner">
+      <h1 class="section-title" data-alphabet="Servers" data-scale="1"></h1>
+      <p class="lead">Talk with the MultiSlice community. Pick a server, open a topic or start your own.</p>
+      <form id="topic-search" class="mod-search" role="search">
+        <input id="topic-search-input" type="search" placeholder="Search topics..." aria-label="Search topics" autocomplete="off">
+        <button class="button" type="submit">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <main class="mods-layout">
+    <aside class="mods-sidebar" aria-label="Servers">
+      <h2>Servers</h2>
+      <div id="server-list" class="category-list">
+        <button class="category-button skeleton" type="button" disabled>Loading...</button>
+      </div>
+    </aside>
+
+    <section class="mods-content">
+      <div class="mods-toolbar">
+        <h2 id="server-title" class="row-title">All Servers</h2>
+        <div class="toolbar-controls">
+          <label class="select">
+            <span>Sort</span>
+            <select id="topic-sort" aria-label="Sort topics">
+              <option value="active">Latest activity</option>
+              <option value="new">Newest</option>
+              <option value="top">Top</option>
+              <option value="replies">Most replies</option>
+            </select>
+          </label>
+          <button id="new-topic" class="button" type="button">+ New topic</button>
+        </div>
+      </div>
+      <p id="server-description" class="server-description" hidden></p>
+
+      <div id="topic-list" class="topic-list" aria-live="polite"></div>
+      <p id="topic-status" class="empty" hidden></p>
+      <div class="center">
+        <button id="topic-more" class="button" type="button" hidden>Load more</button>
+      </div>
+      <p class="note">Topics live in <a id="discussions-link" href="#" target="_blank" rel="noopener">GitHub Discussions</a>. You sign in with GitHub to reply or start a topic. The list refreshes every few minutes.</p>
+    </section>
+  </main>
+
+  <dialog id="topic-dialog" class="mod-dialog topic-dialog" aria-labelledby="topic-dialog-title">
+    <button class="dialog-close" type="button" aria-label="Close">×</button>
+    <div id="topic-dialog-body"></div>
+  </dialog>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> MultiSlice Crew.</p>
+    <p class="disclaimer">Friday Night Funkin' and its art, music and sounds belong to The Funkin' Crew Inc. MultiSlice is a fan-made project and is not made or endorsed by them.</p>
+  </footer>
+
+  <button id="music-toggle" class="music-toggle" type="button" aria-pressed="true">♪ Music: On</button>
+</body>
+</html>

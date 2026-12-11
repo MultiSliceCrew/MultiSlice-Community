@@ -112,6 +112,7 @@ function setupMenu() {
       busy = false;
       const target = items[selected].getAttribute('href');
       if (target?.startsWith('#')) screens.go(target.slice(1));
+      else if (target && new URL(target, location.href).origin === location.origin) location.assign(target);
       else if (target) window.open(target, '_blank', 'noopener');
     }, 1000);
   };

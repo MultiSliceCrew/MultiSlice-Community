@@ -9,6 +9,11 @@ export const LINKS = {
   discord: ''
 };
 
+export const SERVERS = {
+  repo: 'MultiSliceCrew/MultiSlice-Community',
+  index: 'https://raw.githubusercontent.com/MultiSliceCrew/MultiSlice-Community/servers-data/servers.json'
+};
+
 export const MUSIC = {
   path: 'ui/main-menu/freaky-menu/freaky-menu.ogg',
   bpm: 102
