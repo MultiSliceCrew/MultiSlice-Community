@@ -2,6 +2,7 @@ import { LINKS, asset } from './config.js';
 import { mountAlphabet, updateAlphabet } from './alphabet.js';
 import { audio } from './audio.js';
 import { setupInstall } from './install.js';
+import { mountGalaxy, pulseGalaxy, updateGalaxy } from './galaxy.js';
 
 const frameListeners = new Set();
 const beatListeners = new Set();
@@ -70,11 +71,13 @@ function startLoop() {
     const beat = Math.floor(audio.beat);
     if (beat !== lastBeat) {
       lastBeat = beat;
+      pulseGalaxy();
       for (const listener of beatListeners) listener(beat);
       document.body.classList.remove('bump');
       void document.body.offsetWidth;
       document.body.classList.add('bump');
     }
+    updateGalaxy(delta);
     for (const listener of frameListeners) listener(delta);
     updateAlphabet(delta);
     requestAnimationFrame(frame);
@@ -83,6 +86,7 @@ function startLoop() {
 }
 
 export function startSite() {
+  mountGalaxy();
   applyAssetImages();
   applyLinks();
   mountAlphabet();

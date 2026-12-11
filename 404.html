@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Page not found — MultiSlice</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -23,11 +23,15 @@
   <script type="module">
     import { mountAlphabet, updateAlphabet } from './js/alphabet.js';
     import { setupInstall } from './js/install.js';
+    import { mountGalaxy, updateGalaxy } from './js/galaxy.js';
+    mountGalaxy();
     setupInstall();
     mountAlphabet();
     let last = performance.now();
     const frame = (now) => {
-      updateAlphabet(Math.min(0.1, (now - last) / 1000));
+      const delta = Math.min(0.1, (now - last) / 1000);
+      updateGalaxy(delta);
+      updateAlphabet(delta);
       last = now;
       requestAnimationFrame(frame);
     };

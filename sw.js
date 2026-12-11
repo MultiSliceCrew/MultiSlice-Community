@@ -1,4 +1,4 @@
-const VERSION = 'multislice-v3';
+const VERSION = 'multislice-v4';
 const SHELL = `${VERSION}-shell`;
 const ASSETS = `${VERSION}-assets`;
 const API = `${VERSION}-api`;
@@ -24,6 +24,7 @@ const SHELL_FILES = [
   'js/gamebanana.js',
   'js/util.js',
   'js/install.js',
+  'js/galaxy.js',
   'data/mods.json',
   'data/credits.json',
   'icons/icon-192.png',
