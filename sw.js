@@ -1,4 +1,4 @@
-const VERSION = 'multislice-v1';
+const VERSION = 'multislice-v2';
 const SHELL = `${VERSION}-shell`;
 const ASSETS = `${VERSION}-assets`;
 const API = `${VERSION}-api`;

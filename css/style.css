@@ -1257,3 +1257,59 @@ body.bump .section-title .alphabet {
     bottom: max(16px, env(safe-area-inset-bottom));
   }
 }
+
+.one-click {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: #000;
+  background: var(--yellow);
+  border: 2px solid #000;
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 #000;
+}
+
+.mod-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.button.secondary {
+  background: var(--purple-dark);
+  color: var(--text);
+}
+
+.button.install {
+  background: #7cf07c;
+  color: #000;
+}
+
+.button.install.big {
+  font-size: 18px;
+  padding: 10px 18px;
+  animation: install-glow 1.6s ease-in-out infinite;
+}
+
+@keyframes install-glow {
+  50% { box-shadow: 3px 3px 0 #000, 0 0 16px rgba(124, 240, 124, 0.7); }
+}
+
+.file-actions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.install-note {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.mod-dialog .install-hint {
+  bottom: 24px;
+}

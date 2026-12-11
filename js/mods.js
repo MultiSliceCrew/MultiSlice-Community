@@ -1,5 +1,7 @@
 import { audio } from './audio.js';
-import { GAME_URL, SORTS, getCategories, getMod, getSubcategories, listMods, normalizeMod, searchMods } from './gamebanana.js';
+import { GAME_URL, SORTS, canInstall, getCategories, getMod, getSubcategories, installLink, listMods, normalizeMod, searchMods } from './gamebanana.js';
+import { LINKS } from './config.js';
+import { showHint } from './install.js';
 import { compactNumber, escapeHTML, fileSize, safeUrl, sanitizeHTML, timeAgo } from './util.js';
 import { observeReveal, startSite } from './site.js';
 
@@ -70,6 +72,7 @@ function cardHTML(mod, link = '') {
   return `${open}
     <div class="mod-thumb">
       ${image ? `<img src="${escapeHTML(image)}" alt="" loading="lazy">` : '<div class="mod-thumb-empty">?</div>'}
+      ${!link && canInstall([mod.rootCategoryId, mod.subCategoryId]) && mod.rootCategoryId ? '<span class="one-click" title="Installs in MultiSlice with one click">1-Click</span>' : ''}
       ${mod.category ? `<span class="mod-category">${icon ? `<img src="${escapeHTML(icon)}" alt="">` : ''}${escapeHTML(mod.category)}</span>` : ''}
     </div>
     <div class="mod-info">
@@ -207,18 +210,23 @@ function galleryHTML(images) {
   </div>`;
 }
 
-function filesHTML(files, modUrl) {
+function filesHTML(mod, modUrl) {
+  const files = mod.files;
   if (files.length === 0) return `<a class="button" href="${escapeHTML(modUrl)}" target="_blank" rel="noopener">Open on GameBanana</a>`;
   return `<ul class="file-list">${files
     .map((file) => {
       const url = safeUrl(file.url);
+      const install = mod.installable && file.archive && file.id ? `<a class="button small install" href="${escapeHTML(installLink(mod.id, file.id))}" data-install-link>Install</a>` : '';
       return `<li>
         <div>
           <strong>${escapeHTML(file.name)}</strong>
           <span>${escapeHTML(fileSize(file.size))}${file.downloads ? ` · ${compactNumber(file.downloads)} downloads` : ''}</span>
           ${file.description ? `<small>${escapeHTML(file.description)}</small>` : ''}
         </div>
-        ${url ? `<a class="button small" href="${escapeHTML(url)}" rel="noopener nofollow">Download</a>` : ''}
+        <div class="file-actions">
+          ${install}
+          ${url ? `<a class="button small secondary" href="${escapeHTML(url)}" rel="noopener nofollow">Download</a>` : ''}
+        </div>
       </li>`;
     })
     .join('')}</ul>`;
@@ -230,6 +238,24 @@ function creditsHTML(credits) {
   return `<div class="mod-credits"><h3>Credits</h3>${groups
     .map((group) => `<div><h4>${escapeHTML(group.title)}</h4><ul>${group.people.map((person) => `<li>${escapeHTML(person.name)}${person.role ? ` <span>${escapeHTML(person.role)}</span>` : ''}</li>`).join('')}</ul></div>`)
     .join('')}</div>`;
+}
+
+function primaryInstall(mod) {
+  if (!mod.installable) return '';
+  const file = mod.files.find((candidate) => candidate.archive && candidate.id);
+  if (!file) return '';
+  return `<a class="button install big" href="${escapeHTML(installLink(mod.id, file.id))}" data-install-link>▶ Install in MultiSlice</a>`;
+}
+
+function installNote(mod) {
+  if (mod.installable) return '<p class="install-note">Install opens MultiSlice and adds the mod to its Mods menu. You need MultiSlice installed and opened once first.</p>';
+  return '<p class="install-note">This upload isn\'t a mod folder, so it has to be installed by hand.</p>';
+}
+
+function onInstallClick() {
+  audio.play('confirm', 0.6);
+  const download = LINKS.releases ? ' Nothing happened? Get MultiSlice from the Download page first.' : '';
+  showHint(`Opening MultiSlice...${download}`);
 }
 
 async function openMod(id) {
@@ -253,10 +279,13 @@ async function openMod(id) {
           ${statsHTML(mod)}
           ${mod.tags.length ? `<div class="tags">${mod.tags.map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`).join('')}</div>` : ''}
         </div>
-        <a class="button" href="${escapeHTML(url)}" target="_blank" rel="noopener">GameBanana</a>
+        <div class="mod-detail-actions">
+          ${primaryInstall(mod)}
+          <a class="button secondary" href="${escapeHTML(url)}" target="_blank" rel="noopener">GameBanana</a>
+        </div>
       </div>
       ${mod.description ? `<p class="mod-summary">${escapeHTML(mod.description)}</p>` : ''}
-      <section class="mod-downloads"><h3>Downloads</h3>${filesHTML(mod.files, url)}</section>
+      <section class="mod-downloads"><h3>Downloads</h3>${installNote(mod)}${filesHTML(mod, url)}</section>
       <section class="mod-text">${sanitizeHTML(mod.text)}</section>
       ${creditsHTML(mod.credits)}
     </article>`;
@@ -359,6 +388,9 @@ function setupEvents() {
     }
   });
   dialog.addEventListener('close', () => writeHash());
+  dialog.addEventListener('click', (event) => {
+    if (event.target.closest('[data-install-link]')) onInstallClick();
+  });
   dialog.addEventListener('cancel', () => audio.play('cancel', 0.5));
 
   const sentinel = document.createElement('div');

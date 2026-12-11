@@ -8,15 +8,16 @@ function isIOS() {
   return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 }
 
-function showHint(text) {
+export function showHint(text) {
   let hint = document.getElementById('install-hint');
   if (!hint) {
     hint = document.createElement('div');
     hint.id = 'install-hint';
     hint.className = 'install-hint';
     hint.setAttribute('role', 'status');
-    document.body.append(hint);
   }
+  const container = document.querySelector('dialog[open]') ?? document.body;
+  if (hint.parentElement !== container) container.append(hint);
   hint.textContent = text;
   hint.classList.add('visible');
   clearTimeout(showHint.timer);

@@ -2,6 +2,22 @@ const API = 'https://gamebanana.com/apiv11';
 export const GAME_ID = 8694;
 export const GAME_URL = `https://gamebanana.com/games/${GAME_ID}`;
 const HIDDEN_CATEGORY = /don'?t upload|legacy/i;
+export const INSTALL_SCHEME = 'multislice';
+const INSTALLABLE_CATEGORIES = new Set([43771, 29202]);
+const NOT_INSTALLABLE_CATEGORIES = new Set([3827, 3828]);
+
+export function installLink(modId, fileId) {
+  return `${INSTALL_SCHEME}:https://gamebanana.com/mmdl/${fileId},Mod,${modId}`;
+}
+
+export function canInstall(categoryIds) {
+  const ids = categoryIds.filter((id) => typeof id === 'number' && id > 0);
+  if (ids.some((id) => NOT_INSTALLABLE_CATEGORIES.has(id))) return false;
+  if (ids.length === 0) return true;
+  return ids.some((id) => INSTALLABLE_CATEGORIES.has(id));
+}
+
+const ARCHIVE = /\.(zip|7z|rar|tar|tar\.gz|tgz)$/i;
 const CACHE_TIME = 10 * 60 * 1000;
 
 export const SORTS = {
@@ -66,6 +82,7 @@ export function normalizeMod(record) {
     category: record._aSubCategory?._sName ?? record._aRootCategory?._sName ?? '',
     categoryIcon: record._aSubCategory?._sIconUrl || record._aRootCategory?._sIconUrl || '',
     rootCategoryId: categoryId(record._aRootCategory?._sProfileUrl),
+    subCategoryId: categoryId(record._aSubCategory?._sProfileUrl),
     likes: record._nLikeCount ?? 0,
     views: record._nViewCount ?? 0,
     posts: record._nPostCount ?? 0,
@@ -152,7 +169,10 @@ export async function getMod(id) {
     thumbnail: `${image._sBaseUrl}/${image._sFile220 ?? image._sFile100 ?? image._sFile}`,
     caption: image._sCaption ?? ''
   }));
+  mod.installable = canInstall([data._aCategory?._idRow, data._aSuperCategory?._idRow, mod.rootCategoryId, categoryId(data._aCategory?._sProfileUrl)]);
   mod.files = (data._aFiles ?? []).map((file) => ({
+    id: file._idRow,
+    archive: ARCHIVE.test(file._sFile ?? ''),
     name: file._sFile,
     size: file._nFilesize ?? 0,
     downloads: file._nDownloadCount ?? 0,
