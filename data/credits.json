@@ -1,0 +1,14 @@
+[
+  {
+    "title": "MultiSlice Crew",
+    "people": [
+      { "name": "Brenninho", "role": "Lead developer", "url": "https://github.com/Brenninho123" }
+    ]
+  },
+  {
+    "title": "Friday Night Funkin'",
+    "people": [
+      { "name": "The Funkin' Crew", "role": "The original game, its art, music and code", "url": "https://github.com/FunkinCrew" }
+    ]
+  }
+]

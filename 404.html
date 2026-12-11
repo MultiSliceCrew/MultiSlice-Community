@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — MultiSlice</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <section class="screen title-screen">
+    <div data-alphabet="Blue Balled" data-scale="0.9"></div>
+    <p class="tagline">This page doesn't exist.</p>
+    <a class="button" href="./">Retry</a>
+  </section>
+  <script type="module">
+    import { mountAlphabet, updateAlphabet } from './js/alphabet.js';
+    mountAlphabet();
+    let last = performance.now();
+    const frame = (now) => {
+      updateAlphabet(Math.min(0.1, (now - last) / 1000));
+      last = now;
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
