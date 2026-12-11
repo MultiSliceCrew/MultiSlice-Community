@@ -3,7 +3,9 @@ export const GAME_ID = 8694;
 export const GAME_URL = `https://gamebanana.com/games/${GAME_ID}`;
 const HIDDEN_CATEGORY = /don'?t upload|legacy/i;
 export const INSTALL_SCHEME = 'multislice';
-const INSTALLABLE_CATEGORIES = new Set([43771, 29202]);
+export const PSYCH_ONLINE_SKINS = 43788;
+export const SHORTCUTS = [{ id: PSYCH_ONLINE_SKINS, name: 'Psych Online Skins', count: 0, icon: '', shortcut: true }];
+const INSTALLABLE_CATEGORIES = new Set([43771, 29202, PSYCH_ONLINE_SKINS]);
 const NOT_INSTALLABLE_CATEGORIES = new Set([3827, 3828]);
 
 export function installLink(modId, fileId) {

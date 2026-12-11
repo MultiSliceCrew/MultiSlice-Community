@@ -1,5 +1,5 @@
 import { audio } from './audio.js';
-import { GAME_URL, SORTS, canInstall, getCategories, getMod, getSubcategories, installLink, listMods, normalizeMod, searchMods } from './gamebanana.js';
+import { GAME_URL, SHORTCUTS, SORTS, canInstall, getCategories, getMod, getSubcategories, installLink, listMods, normalizeMod, searchMods } from './gamebanana.js';
 import { LINKS } from './config.js';
 import { showHint } from './install.js';
 import { compactNumber, escapeHTML, fileSize, safeUrl, sanitizeHTML, timeAgo } from './util.js';
@@ -144,21 +144,23 @@ function updateTitle() {
     listTitle.textContent = `Results for "${state.query}"`;
     return;
   }
-  const root = categories.find((category) => category.id === state.category);
+  const root = [...categories, ...SHORTCUTS].find((category) => category.id === state.category);
   const sub = subcategoryList.querySelector(`[data-sub="${state.subcategory}"]`);
   listTitle.textContent = sub ? `${root?.name ?? 'Mods'} · ${sub.dataset.name}` : root?.name ?? 'All Mods';
 }
 
 function renderCategories() {
-  const button = (id, name, count, icon) => {
+  const button = (id, name, count, icon, shortcut = false) => {
     const active = (id === null && state.category === null) || id === state.category;
-    return `<button class="category-button${active ? ' active' : ''}" type="button" data-category="${id ?? ''}" aria-pressed="${active}">
+    return `<button class="category-button${active ? ' active' : ''}${shortcut ? ' shortcut' : ''}" type="button" data-category="${id ?? ''}" aria-pressed="${active}">
       ${icon ? `<img src="${escapeHTML(safeUrl(icon))}" alt="">` : '<span class="category-dot"></span>'}
       <span class="category-name">${escapeHTML(name)}</span>
+      ${shortcut ? '<span class="one-click" title="Installs in MultiSlice with one click">1-Click</span>' : ''}
       ${count ? `<span class="category-count">${compactNumber(count)}</span>` : ''}
     </button>`;
   };
-  categoryList.innerHTML = button(null, 'All Mods', 0, '') + categories.map((c) => button(c.id, c.name, c.count, c.icon)).join('');
+  const shortcuts = SHORTCUTS.filter((s) => !categories.some((c) => c.id === s.id));
+  categoryList.innerHTML = button(null, 'All Mods', 0, '') + shortcuts.map((c) => button(c.id, c.name, c.count, c.icon, true)).join('') + categories.map((c) => button(c.id, c.name, c.count, c.icon)).join('');
 }
 
 async function renderSubcategories() {
