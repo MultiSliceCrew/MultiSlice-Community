@@ -1497,3 +1497,109 @@ body.mods-page::after {
     grid-template-columns: 1fr;
   }
 }
+
+html.in-maintenance,
+html.in-maintenance body {
+  overflow: hidden;
+}
+
+.maintenance-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(ellipse at center, rgba(11, 6, 24, 0.35), rgba(5, 2, 12, 0.9));
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.maintenance-screen.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.maintenance-box {
+  width: min(560px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 24px;
+  text-align: center;
+  background: var(--card);
+  border: var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.maintenance-title {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.maintenance-text {
+  margin: 0;
+  font-size: 20px;
+}
+
+.maintenance-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.maintenance-bar {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  overflow: hidden;
+  background: #120a24;
+  border: 3px solid #000;
+  border-radius: 999px;
+}
+
+.maintenance-bar span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: repeating-linear-gradient(45deg, var(--yellow) 0 12px, #f4c20d 12px 24px);
+  border-right: 3px solid #000;
+  animation: maintenance-bar 1.2s ease-in-out infinite;
+}
+
+.maintenance-screen[data-mode='maintenance'] .maintenance-bar span {
+  background: repeating-linear-gradient(45deg, var(--magenta) 0 12px, var(--purple) 12px 24px);
+}
+
+@keyframes maintenance-bar {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .maintenance-box {
+    gap: 8px;
+    padding: 16px 20px;
+  }
+
+  .maintenance-title .alphabet {
+    width: auto !important;
+    height: 14svh !important;
+  }
+
+  .maintenance-text {
+    font-size: 17px;
+  }
+}
+
+.maintenance-retry[hidden] {
+  display: none;
+}

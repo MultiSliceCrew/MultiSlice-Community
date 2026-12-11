@@ -18,7 +18,22 @@ Then open http://localhost:8000. Opening `index.html` as a file won't work, beca
 
 The site can be installed as an app (PWA) on Android, iOS, Windows, macOS, Linux and ChromeOS. The "Install app" button shows up in browsers that support it; on iOS it explains how to use "Add to Home Screen".
 
-`sw.js` keeps the site working offline: pages and scripts come from the network first and fall back to the copy saved last time, the FNF assets and mod images are saved as they are used, and the last GameBanana answers stay available. When a file in the site changes in a way the cache must forget, raise `VERSION` in `sw.js`.
+`sw.js` keeps the site working offline: pages and scripts come from the network first and fall back to the copy saved last time, the FNF assets and mod images are saved as they are used, and the last GameBanana answers stay available. The cache is named after the version in `version.json`.
+
+## Updates and maintenance
+
+`version.json` controls updates:
+
+```json
+{
+  "version": "2026.12.11.1",
+  "maintenance": false,
+  "message": ""
+}
+```
+
+- **Releasing an update:** change `version` in the same push as the changes. Open pages check it when loaded, every 5 minutes and when the tab comes back. When it changes they show the "Updating" screen, install the new service worker, clear the old cache and reload.
+- **Maintenance:** set `maintenance` to `true` (and optionally a `message`). Every open page shows the "Maintenance" screen and checks again every 30 seconds. Set it back to `false`, with a new `version` if files changed, to bring the site back.
 
 The icons in `icons/` come from the MultiSlice planet logo.
 

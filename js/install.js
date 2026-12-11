@@ -1,3 +1,5 @@
+import { setupUpdates } from './update.js';
+
 let deferredPrompt = null;
 
 function isStandalone() {
@@ -25,9 +27,7 @@ export function showHint(text) {
 }
 
 export function setupInstall() {
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
-  }
+  setupUpdates();
 
   const buttons = [...document.querySelectorAll('[data-install]')];
   if (buttons.length === 0) return;

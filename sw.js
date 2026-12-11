@@ -1,4 +1,5 @@
-const VERSION = 'multislice-v4';
+const RELEASE = new URL(self.location.href).searchParams.get('v') || 'dev';
+const VERSION = `multislice-${RELEASE}`;
 const SHELL = `${VERSION}-shell`;
 const ASSETS = `${VERSION}-assets`;
 const API = `${VERSION}-api`;
@@ -25,6 +26,7 @@ const SHELL_FILES = [
   'js/util.js',
   'js/install.js',
   'js/galaxy.js',
+  'js/update.js',
   'data/mods.json',
   'data/credits.json',
   'icons/icon-192.png',
@@ -34,7 +36,7 @@ const SHELL_FILES = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(SHELL).then((cache) => cache.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(SHELL).then((cache) => cache.addAll(SHELL_FILES.map((file) => new Request(file, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -81,6 +83,7 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  if (url.origin === self.location.origin && url.pathname.endsWith('/version.json')) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirst(request, SHELL, 'offline.html'));
