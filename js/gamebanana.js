@@ -20,7 +20,13 @@ export function canInstall(categoryIds) {
 }
 
 const ARCHIVE = /\.(zip|7z|rar|tar|tar\.gz|tgz)$/i;
-const CACHE_TIME = 10 * 60 * 1000;
+const FRESH_TIME = 10 * 60 * 1000;
+const STALE_TIME = 24 * 60 * 60 * 1000;
+const TIMEOUT = 9000;
+const STORE_PREFIX = 'gb:';
+const STORE_LIMIT = 60;
+const memory = new Map();
+const pending = new Map();
 
 export const SORTS = {
   popular: { label: 'Popular', feed: 'popular', index: 'Generic_MostLiked' },
@@ -29,34 +35,94 @@ export const SORTS = {
   viewed: { label: 'Most viewed', feed: 'popular', index: 'Generic_MostViewed' }
 };
 
-function readCache(key) {
+function readStore(key) {
   try {
-    const entry = JSON.parse(sessionStorage.getItem(key) ?? 'null');
-    if (entry && Date.now() - entry.time < CACHE_TIME) return entry.data;
+    const entry = JSON.parse(localStorage.getItem(STORE_PREFIX + key) ?? 'null');
+    if (entry && Date.now() - entry.time < STALE_TIME) return entry;
   } catch {}
   return null;
 }
 
-function writeCache(key, data) {
+function trimStore() {
   try {
-    sessionStorage.setItem(key, JSON.stringify({ time: Date.now(), data }));
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key?.startsWith(STORE_PREFIX)) keys.push(key);
+    }
+    if (keys.length <= STORE_LIMIT) return;
+    const dated = keys.map((key) => {
+      try {
+        return { key, time: JSON.parse(localStorage.getItem(key)).time ?? 0 };
+      } catch {
+        return { key, time: 0 };
+      }
+    });
+    dated.sort((a, b) => a.time - b.time);
+    for (const { key } of dated.slice(0, dated.length - STORE_LIMIT)) localStorage.removeItem(key);
   } catch {}
 }
 
-async function request(path, params = {}) {
+function writeStore(key, entry) {
+  try {
+    localStorage.setItem(STORE_PREFIX + key, JSON.stringify(entry));
+  } catch {
+    trimStore();
+  }
+}
+
+function buildUrl(path, params) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined && value !== null && value !== '') query.append(key, String(value));
   }
-  const url = `${API}/${path}${query.size > 0 ? `?${query}` : ''}`;
-  const cached = readCache(url);
-  if (cached) return cached;
-  const response = await fetch(url, { headers: { Accept: 'application/json' } });
-  if (!response.ok) throw new Error(`GameBanana answered ${response.status}`);
-  const data = await response.json();
-  if (data && data._sErrorCode) throw new Error(data._sMsg ?? 'GameBanana error');
-  writeCache(url, data);
-  return data;
+  return `${API}/${path}${query.size > 0 ? `?${query}` : ''}`;
+}
+
+async function download(url) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT);
+  try {
+    const response = await fetch(url, { headers: { Accept: 'application/json' }, signal: controller.signal });
+    if (!response.ok) throw new Error(`GameBanana answered ${response.status}`);
+    const data = await response.json();
+    if (data && data._sErrorCode) throw new Error(data._sMsg ?? 'GameBanana error');
+    const entry = { time: Date.now(), data };
+    memory.set(url, entry);
+    writeStore(url, entry);
+    trimStore();
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function fetchOnce(url) {
+  let promise = pending.get(url);
+  if (!promise) {
+    promise = download(url).finally(() => pending.delete(url));
+    pending.set(url, promise);
+  }
+  return promise;
+}
+
+async function request(path, params = {}) {
+  const url = buildUrl(path, params);
+  let entry = memory.get(url);
+  if (!entry) {
+    entry = readStore(url);
+    if (entry) memory.set(url, entry);
+  }
+  if (entry && Date.now() - entry.time < FRESH_TIME) return entry.data;
+  if (entry) {
+    fetchOnce(url).catch(() => {});
+    return entry.data;
+  }
+  return fetchOnce(url);
+}
+
+export function prefetch(path, params = {}) {
+  request(path, params).catch(() => {});
 }
 
 function imageUrl(media, size = 530) {
@@ -187,4 +253,12 @@ export async function getMod(id) {
   }));
   mod.downloads = data._nDownloadCount ?? mod.files.reduce((sum, file) => sum + file.downloads, 0);
   return mod;
+}
+
+export function prefetchMod(id) {
+  if (id) prefetch(`Mod/${id}/ProfilePage`);
+}
+
+export function prefetchMods(options = {}) {
+  listMods(options).catch(() => {});
 }
