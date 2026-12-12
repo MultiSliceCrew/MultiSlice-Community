@@ -135,5 +135,20 @@ export function mountAlphabet(root = document) {
     const text = new AlphabetText(element.dataset.alphabet || element.textContent.trim(), { scale });
     element.textContent = '';
     element.append(text.canvas);
+    mounted.set(element, text);
   }
+}
+
+const mounted = new WeakMap();
+
+export function relabelAlphabet(element, value) {
+  element.dataset.alphabet = value;
+  const old = mounted.get(element);
+  if (old) {
+    old.destroy();
+    mounted.delete(element);
+  }
+  delete element.dataset.alphabetMounted;
+  element.textContent = '';
+  mountAlphabet(element.parentElement ?? document);
 }

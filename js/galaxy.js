@@ -1,3 +1,4 @@
+import { still as stillQuery } from './settings.js';
 const VERTEX = `attribute vec2 aPosition;
 void main()
 {
@@ -106,7 +107,7 @@ class Galaxy {
     this.gl = gl;
     this.time = Math.random() * 60;
     this.pulse = 0;
-    this.still = matchMedia('(prefers-reduced-motion: reduce)');
+    this.still = stillQuery;
     this.dirty = true;
     const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
     const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);

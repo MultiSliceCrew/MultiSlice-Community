@@ -1,3 +1,4 @@
+import { still as stillQuery } from './settings.js';
 import { audio } from './audio.js';
 import { AnimateAtlas, AnimatePlayer } from './animate.js';
 import { asset } from './config.js';
@@ -67,7 +68,7 @@ function detectPlatform() {
 
 function setupChairs(root) {
   const section = root.closest('[data-screen]');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = stillQuery;
   const players = [];
   let raf = 0;
   let last = 0;

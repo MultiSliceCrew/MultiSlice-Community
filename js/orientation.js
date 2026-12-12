@@ -1,3 +1,4 @@
+import { still as stillQuery } from './settings.js';
 const SETTLE_TIME = 160;
 const FADE_TIME = 220;
 
@@ -38,7 +39,7 @@ async function apply() {
   busy = true;
   const root = document.documentElement;
   const ratio = scrollAnchor();
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = stillQuery.matches;
   if (current !== null && !still) {
     root.classList.add('reorienting');
     await wait(FADE_TIME / 2);

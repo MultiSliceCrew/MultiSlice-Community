@@ -1,3 +1,4 @@
+import { still as stillQuery } from './settings.js';
 import { Atlas } from './atlas.js';
 
 const NOTES = 'gameplay/notestyles/funkin/notes';
@@ -19,7 +20,7 @@ export class NoteFall {
     this.falling = [];
     this.confirms = [0, 0, 0, 0];
     this.spawnTimer = 0;
-    this.still = matchMedia('(prefers-reduced-motion: reduce)');
+    this.still = stillQuery;
   }
 
   load() {

@@ -1,3 +1,5 @@
+import { settings, still } from './settings.js';
+
 const PRESSABLE = [
   '.button',
   'a.card',
@@ -18,7 +20,6 @@ const IGNORED = 'input, textarea, select, [contenteditable], .back-button, ifram
 const NOTE_COLORS = ['#c24b99', '#00ffff', '#12fa05', '#f9393f'];
 const MAX_BURSTS = 5;
 
-const still = matchMedia('(prefers-reduced-motion: reduce)');
 let layer = null;
 let bursts = 0;
 let pressed = null;
@@ -118,7 +119,7 @@ export function setupClickEffects() {
   document.addEventListener(
     'pointerdown',
     (event) => {
-      if (still.matches || event.button !== 0) return;
+      if (still.matches || !settings.get('clickEffects') || event.button !== 0) return;
       const element = pressTarget(event.target);
       if (element) press(element);
     },
@@ -129,7 +130,7 @@ export function setupClickEffects() {
   addEventListener('scroll', release, { passive: true, capture: true });
 
   document.addEventListener('click', (event) => {
-    if (still.matches || event.target.closest?.(IGNORED)) return;
+    if (still.matches || !settings.get('clickEffects') || event.target.closest?.(IGNORED)) return;
     let x = event.clientX;
     let y = event.clientY;
     if (event.detail === 0 || (x === 0 && y === 0)) {

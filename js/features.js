@@ -1,3 +1,4 @@
+import { still as stillQuery } from './settings.js';
 import { audio } from './audio.js';
 import { Atlas } from './atlas.js';
 import { AnimateAtlas, AnimatePlayer } from './animate.js';
@@ -133,7 +134,7 @@ function setupDJ(root, onConfirm) {
   const button = document.getElementById('fp-dj');
   const canvas = button?.querySelector('canvas');
   if (!button || !canvas) return { confirm() {} };
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = stillQuery;
   const section = root.closest('[data-screen]');
   let style = 'bf';
   let player = null;
@@ -235,7 +236,7 @@ export function setupFeatures() {
   if (!root || !list || !video) return;
 
   const section = root.closest('[data-screen]');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = stillQuery;
   const topics = readTopics();
   let shown = topics;
   let selected = 0;

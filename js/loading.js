@@ -1,3 +1,4 @@
+import { settings, still as stillQuery } from './settings.js';
 import { Atlas } from './atlas.js';
 import { asset } from './config.js';
 
@@ -60,7 +61,7 @@ class LoadingScreen {
     this.last = 0;
     this.raf = 0;
     this.filled = null;
-    this.still = matchMedia('(prefers-reduced-motion: reduce)');
+    this.still = stillQuery;
   }
 
   preload() {
@@ -259,7 +260,7 @@ export async function navigate(target) {
     location.assign(url.href);
     return;
   }
-  if (loading.still.matches) {
+  if (loading.still.matches || !settings.get('loadingScreen')) {
     location.assign(url.href);
     return;
   }

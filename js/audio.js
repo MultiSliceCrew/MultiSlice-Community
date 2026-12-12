@@ -1,24 +1,9 @@
 import { MUSIC, SOUNDS, asset } from './config.js';
-
-const STORAGE_KEY = 'multislice-music';
-
-function readSetting() {
-  try {
-    return localStorage.getItem(STORAGE_KEY) !== 'off';
-  } catch {
-    return true;
-  }
-}
-
-function writeSetting(enabled) {
-  try {
-    localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off');
-  } catch {}
-}
+import { settings } from './settings.js';
 
 class SiteAudio {
   constructor() {
-    this.enabled = readSetting();
+    this.enabled = settings.get('music');
     this.unlocked = false;
     this.music = new Audio(asset(MUSIC.path));
     this.music.loop = true;
@@ -27,6 +12,19 @@ class SiteAudio {
     this.sounds = {};
     this.listeners = new Set();
     this.fallbackStart = performance.now();
+    this.fading = false;
+    settings.onChange((key, value) => {
+      if (key === 'music' && value !== this.enabled) this.toggle();
+      if (key === 'musicVolume' && !this.fading && !this.music.paused) this.music.volume = this.musicVolume;
+    });
+  }
+
+  get musicVolume() {
+    return Math.max(0, Math.min(1, settings.get('musicVolume') / 100));
+  }
+
+  get soundVolume() {
+    return Math.max(0, Math.min(1, settings.get('soundVolume') / 100));
   }
 
   onChange(listener) {
@@ -46,10 +44,12 @@ class SiteAudio {
 
   fadeIn() {
     const start = performance.now();
+    this.fading = true;
     const step = (now) => {
       const t = Math.max(0, Math.min(1, (now - start) / 4000));
-      this.music.volume = t * 0.7;
+      this.music.volume = t * this.musicVolume;
       if (t < 1 && !this.music.paused) requestAnimationFrame(step);
+      else this.fading = false;
     };
     requestAnimationFrame(step);
   }
@@ -71,17 +71,17 @@ class SiteAudio {
 
   toggle() {
     this.enabled = !this.enabled;
-    writeSetting(this.enabled);
+    settings.set('music', this.enabled);
     if (this.enabled && this.unlocked && !this.suspended) this.startMusic();
     else this.music.pause();
     for (const listener of this.listeners) listener(this.enabled);
   }
 
   play(name, volume = 0.6) {
-    if (!this.enabled || !this.unlocked || !SOUNDS[name]) return;
+    if (!this.unlocked || !SOUNDS[name] || this.soundVolume <= 0) return;
     this.sounds[name] ??= new Audio(asset(SOUNDS[name]));
     const sound = this.sounds[name].cloneNode();
-    sound.volume = volume;
+    sound.volume = Math.min(1, volume * this.soundVolume / 0.6);
     sound.play().catch(() => {});
   }
 

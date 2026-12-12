@@ -6,6 +6,7 @@ import { mountGalaxy, pulseGalaxy, updateGalaxy } from './galaxy.js';
 import { updateBackButton } from './backbutton.js';
 import { setupClickEffects } from './clickfx.js';
 import { setupOrientation } from './orientation.js';
+import { setupLanguage } from './i18n.js';
 
 const frameListeners = new Set();
 const beatListeners = new Set();
@@ -90,6 +91,7 @@ function startLoop() {
 }
 
 export function startSite() {
+  setupLanguage();
   setupOrientation();
   mountGalaxy();
   setupClickEffects();

@@ -1,3 +1,4 @@
+import { settings, still as stillQuery } from './settings.js';
 import { loading } from './loading.js';
 
 const PARENTS = { title: null, menu: 'title' };
@@ -14,7 +15,7 @@ export class Screens {
     this.onChange = onChange;
     this.state = null;
     this.busy = false;
-    this.still = matchMedia('(prefers-reduced-motion: reduce)');
+    this.still = stillQuery;
     this.wipe = document.createElement('div');
     this.wipe.className = 'screen-wipe';
     this.wipe.setAttribute('aria-hidden', 'true');
@@ -87,10 +88,11 @@ export class Screens {
       this.wipe.className = 'screen-wipe cover';
       await wait(WIPE_TIME);
     }
-    if (!this.still.matches) await loading.show({ instant: true });
+    const useLoading = !this.still.matches && settings.get('loadingScreen');
+    if (useLoading) await loading.show({ instant: true });
     this.show(name);
     if (!this.still.matches) {
-      await loading.finish(this.prepare(name), { instant: true });
+      if (useLoading) await loading.finish(this.prepare(name), { instant: true });
       this.wipe.className = 'screen-wipe reveal';
       await wait(WIPE_TIME);
     }
