@@ -1,8 +1,59 @@
 import { audio } from './audio.js';
 import { AnimateAtlas, AnimatePlayer } from './animate.js';
+import { asset } from './config.js';
 
 const CHARACTER_PATH = 'ui/mods/characters/';
 const SHOCK_TIME = 1400;
+const GLYPHS = {
+  thumb: { path: 'ui/mods/done.png', x: 398, y: 11, width: 68, height: 76 },
+  folder: { path: 'ui/mods/open-folder.png', x: 587, y: 16, width: 75, height: 53 }
+};
+
+function loadImage(url) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.crossOrigin = 'anonymous';
+    image.onload = () => resolve(image);
+    image.onerror = reject;
+    image.src = url;
+  });
+}
+
+async function extractGlyph({ path, x, y, width, height }) {
+  const image = await loadImage(asset(path));
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(image, x, y, width, height, 0, 0, width, height);
+  const data = ctx.getImageData(0, 0, width, height);
+  const pixels = data.data;
+  for (let i = 0; i < pixels.length; i += 4) {
+    const light = Math.min(pixels[i], pixels[i + 1], pixels[i + 2]);
+    const amount = Math.max(0, Math.min(1, (light - 160) / 70));
+    pixels[i] = 255;
+    pixels[i + 1] = 255;
+    pixels[i + 2] = 255;
+    pixels[i + 3] = Math.round(pixels[i + 3] * amount);
+  }
+  ctx.putImageData(data, 0, 0);
+  return canvas.toDataURL('image/png');
+}
+
+function setupGlyphs(root) {
+  for (const glyph of root.querySelectorAll('[data-glyph]')) {
+    const source = GLYPHS[glyph.dataset.glyph];
+    if (!source) continue;
+    extractGlyph(source)
+      .then((url) => {
+        glyph.textContent = '';
+        glyph.style.backgroundImage = `url("${url}")`;
+        glyph.style.aspectRatio = `${source.width} / ${source.height}`;
+        glyph.classList.add('drawn');
+      })
+      .catch(() => {});
+  }
+}
 
 function detectPlatform() {
   const agent = navigator.userAgent;
@@ -88,6 +139,7 @@ export function setupDownloads() {
   const button = document.getElementById('dl-download');
   const section = root.closest('[data-screen]');
   const chairs = setupChairs(root);
+  setupGlyphs(root);
   let selected = null;
 
   const select = (item, sound = true) => {

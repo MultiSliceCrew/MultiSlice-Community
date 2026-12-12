@@ -4076,3 +4076,20 @@ html.reorienting body {
 html:not(.reorienting) body {
   transition: opacity 0.18s linear;
 }
+
+.dl-glyph {
+  display: inline-block;
+  line-height: 1;
+}
+
+.dl-glyph.drawn {
+  height: 0.95em;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.25));
+}
+
+.dl-done .dl-glyph.drawn {
+  height: 1.05em;
+  transform: translateY(-0.06em);
+}
