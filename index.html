@@ -70,26 +70,48 @@
   </section>
 
   <main>
-    <section id="features" class="content-section" data-screen="features" data-asset-bg="ui/main-menu/menu-desat.png">
+    <section id="features" class="content-section features-section" data-screen="features" data-asset-bg="ui/main-menu/menu-desat.png">
       <div class="section-inner">
-        <h2 class="section-title" data-alphabet="Features" data-scale="0.8"></h2>
-        <p class="lead">Everything from the official game, plus the tools and mods support people kept asking for.</p>
-
-        <figure class="showcase reveal">
-          <div id="showcase-tabs" class="chip-row showcase-tabs" role="tablist" aria-label="Previews">
-            <button class="chip active" type="button" role="tab" aria-selected="true" data-clip="freeplay">Freeplay</button>
-            <button class="chip" type="button" role="tab" aria-selected="false" data-clip="stage-editor">New Stage Editor</button>
-            <button class="chip" type="button" role="tab" aria-selected="false" data-clip="bluetooth">Bluetooth Controllers</button>
-          </div>
-          <div class="showcase-frame">
-            <video id="showcase-video" class="showcase-video" src="media/freeplay-showcase.mp4" poster="media/freeplay-showcase.jpg" muted loop playsinline preload="metadata" aria-label="MultiSlice Freeplay running on a phone"></video>
-            <div class="showcase-controls">
-              <button id="showcase-play" class="showcase-button" type="button" aria-label="Pause the video">❚❚</button>
-              <button id="showcase-sound" class="showcase-button" type="button" aria-pressed="false">🔇 Sound off</button>
+        <h2 class="visually-hidden">Features</h2>
+        <div class="freeplay" id="freeplay">
+          <div class="fp-top">
+            <span class="fp-title">FEATURES</span>
+            <div id="fp-filters" class="fp-filters" role="tablist" aria-label="Feature categories">
+              <button class="fp-filter active" type="button" data-filter="all" role="tab" aria-selected="true">ALL</button>
+              <button class="fp-filter" type="button" data-filter="videos" role="tab" aria-selected="false">▶ VIDEOS</button>
+              <button class="fp-filter" type="button" data-filter="gameplay" role="tab" aria-selected="false">GAMEPLAY</button>
+              <button class="fp-filter" type="button" data-filter="mods" role="tab" aria-selected="false">MODS</button>
+              <button class="fp-filter" type="button" data-filter="scripting" role="tab" aria-selected="false">SCRIPTING</button>
+              <button class="fp-filter" type="button" data-filter="editors" role="tab" aria-selected="false">EDITORS</button>
+              <button class="fp-filter" type="button" data-filter="mobile" role="tab" aria-selected="false">MOBILE</button>
+              <button class="fp-filter" type="button" data-filter="online" role="tab" aria-selected="false">ONLINE</button>
             </div>
           </div>
-          <figcaption id="showcase-caption">Freeplay in MultiSlice on a phone: the DJ, album art and song list, at 60 FPS.</figcaption>
-        </figure>
+          <div class="fp-stage">
+            <div class="fp-card">
+              <div class="fp-card-text" aria-hidden="true"><span>FEATURES FEATURES FEATURES FEATURES FEATURES FEATURES</span><span>MULTISLICE MULTISLICE MULTISLICE MULTISLICE MULTISLICE</span><span>FEATURES FEATURES FEATURES FEATURES FEATURES FEATURES</span><span>MULTISLICE MULTISLICE MULTISLICE MULTISLICE MULTISLICE</span><span>FEATURES FEATURES FEATURES FEATURES FEATURES FEATURES</span></div>
+              <div class="fp-preview">
+                <video id="showcase-video" class="showcase-video" muted loop playsinline preload="metadata"></video>
+                <div id="fp-text" class="fp-text" hidden>
+                  <span id="fp-text-tag" class="fp-text-tag"></span>
+                  <strong id="fp-text-title"></strong>
+                </div>
+                <div class="showcase-controls" id="showcase-controls">
+                  <button id="showcase-play" class="showcase-button" type="button" aria-label="Pause the video">❚❚</button>
+                  <button id="showcase-sound" class="showcase-button" type="button" aria-pressed="false">🔇 Sound off</button>
+                </div>
+              </div>
+              <div class="fp-info">
+                <h3 id="fp-name"></h3>
+                <p id="showcase-caption" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="fp-list-wrap" data-asset-bg="ui/freeplay/backgrounds/bf/week1.png">
+              <div id="fp-list" class="fp-list" role="listbox" aria-label="Features" tabindex="0"></div>
+              <p class="fp-hint">↑ ↓ to choose</p>
+            </div>
+          </div>
+        </div>
 
         <div class="stat-row reveal">
           <div class="stat"><strong>5</strong><span>platforms</span></div>
@@ -98,17 +120,7 @@
           <div class="stat"><strong>10+</strong><span>editors</span></div>
         </div>
 
-        <div id="feature-filters" class="chip-row feature-filters" role="tablist" aria-label="Feature categories">
-          <button class="chip active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="chip" type="button" data-filter="gameplay" role="tab" aria-selected="false">Gameplay</button>
-          <button class="chip" type="button" data-filter="mods" role="tab" aria-selected="false">Mods</button>
-          <button class="chip" type="button" data-filter="scripting" role="tab" aria-selected="false">Scripting</button>
-          <button class="chip" type="button" data-filter="editors" role="tab" aria-selected="false">Editors</button>
-          <button class="chip" type="button" data-filter="mobile" role="tab" aria-selected="false">Mobile</button>
-          <button class="chip" type="button" data-filter="online" role="tab" aria-selected="false">Online</button>
-        </div>
-
-        <div id="feature-grid" class="grid features-grid">
+        <div id="feature-grid" class="grid features-grid" hidden>
           <article class="card feature-card reveal" data-category="gameplay">
             <span class="feature-tag">Gameplay</span>
             <h3>Built on V-Slice</h3>
