@@ -28,8 +28,9 @@ function parseFrames(xmlText) {
       height,
       offsetX: -num('frameX'),
       offsetY: -num('frameY'),
-      frameWidth: node.hasAttribute('frameWidth') ? num('frameWidth') : width,
-      frameHeight: node.hasAttribute('frameHeight') ? num('frameHeight') : height
+      rotated: node.getAttribute('rotated') === 'true',
+      frameWidth: node.hasAttribute('frameWidth') ? num('frameWidth') : node.getAttribute('rotated') === 'true' ? height : width,
+      frameHeight: node.hasAttribute('frameHeight') ? num('frameHeight') : node.getAttribute('rotated') === 'true' ? width : height
     });
   }
   return frames;
@@ -64,6 +65,14 @@ export class Atlas {
 
   drawFrame(ctx, frame, x, y, scale = 1) {
     if (!frame) return;
+    if (frame.rotated) {
+      ctx.save();
+      ctx.translate(x + frame.offsetX * scale, y + (frame.offsetY + frame.width) * scale);
+      ctx.rotate(-Math.PI / 2);
+      ctx.drawImage(this.image, frame.x, frame.y, frame.width, frame.height, 0, 0, frame.width * scale, frame.height * scale);
+      ctx.restore();
+      return;
+    }
     ctx.drawImage(
       this.image,
       frame.x,

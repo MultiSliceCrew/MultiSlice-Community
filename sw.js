@@ -37,6 +37,7 @@ const SHELL_FILES = [
   'js/quickpanel.js',
   'js/community.js',
   'js/github.js',
+  'js/loading.js',
   'media/freeplay-showcase.jpg',
   'media/stage-editor-preview.jpg',
   'media/bluetooth-controller-preview.jpg',

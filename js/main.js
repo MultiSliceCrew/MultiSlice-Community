@@ -1,6 +1,7 @@
+import { navigate, setupPageLoading } from './loading.js';
 import { Atlas, AnimatedSprite } from './atlas.js';
 import { audio } from './audio.js';
-import { listMods } from './gamebanana.js';
+import { listMods, prefetchMod } from './gamebanana.js';
 import { escapeHTML, safeUrl, compactNumber } from './util.js';
 import { onBeat, onFrame, observeReveal, startSite } from './site.js';
 import { Screens } from './screens.js';
@@ -118,7 +119,7 @@ function setupMenu() {
       busy = false;
       const target = items[selected].getAttribute('href');
       if (target?.startsWith('#')) screens.go(target.slice(1));
-      else if (target && new URL(target, location.href).origin === location.origin) location.assign(target);
+      else if (target && new URL(target, location.href).origin === location.origin) navigate(target);
       else if (target) window.open(target, '_blank', 'noopener');
     }, 1000);
   };
@@ -176,6 +177,11 @@ async function setupMods() {
       )
       .join('');
     observeReveal(grid);
+    const warm = (event) => {
+      const match = /#mod=(\d+)/.exec(event.target.closest?.('a.mod-tile')?.getAttribute('href') ?? '');
+      if (match) prefetchMod(Number(match[1]));
+    };
+    for (const type of ['pointerover', 'touchstart', 'focusin']) grid.addEventListener(type, warm, { passive: true });
   } catch {
     grid.innerHTML = '<p class="empty">Could not reach GameBanana right now. <a href="mods.html">Open the mod browser</a>.</p>';
   }
@@ -211,6 +217,7 @@ function setupScreens() {
     else screens.back();
   });
   screens = new Screens({
+    prepare: (name) => (name === 'github' ? github?.show() : null),
     onChange: (name) => {
       panel?.close();
       document.body.classList.toggle('entered', name !== 'title');
@@ -241,6 +248,7 @@ github = setupGitHub();
 if (window.matchMedia('(pointer: coarse)').matches) document.getElementById('press-start').dataset.alphabet = 'Tap to Begin';
 setupScreens();
 startSite();
+setupPageLoading(document.fonts?.ready);
 setupFeatures();
 setupOnlineChip();
 startCommunity();

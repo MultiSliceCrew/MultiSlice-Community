@@ -179,7 +179,7 @@ export function setupGitHub() {
   });
   return {
     show() {
-      if (!loaded) load(root);
+      return loaded ? null : load(root);
     }
   };
 }

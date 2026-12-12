@@ -1,3 +1,4 @@
+import { navigate, setupPageLoading } from './loading.js';
 import { audio } from './audio.js';
 import { SERVERS } from './config.js';
 import { compactNumber, escapeHTML, safeUrl, timeAgo } from './util.js';
@@ -293,7 +294,7 @@ function closeDialog(sound = true) {
 
 const backButton = createBackButton(() => {
   if (dialog.open) closeDialog(false);
-  else location.assign('./#menu');
+  else navigate('./#menu');
 });
 
 function onGiscusMessage(event) {
@@ -390,4 +391,4 @@ async function start() {
 }
 
 startSite();
-start();
+setupPageLoading(start());

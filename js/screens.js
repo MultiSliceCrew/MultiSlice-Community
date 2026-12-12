@@ -1,3 +1,5 @@
+import { loading } from './loading.js';
+
 const PARENTS = { title: null, menu: 'title' };
 const WIPE_TIME = 320;
 
@@ -6,7 +8,8 @@ function wait(ms) {
 }
 
 export class Screens {
-  constructor({ initial = 'title', onChange = () => {} } = {}) {
+  constructor({ initial = 'title', onChange = () => {}, prepare = () => null } = {}) {
+    this.prepare = prepare;
     this.screens = new Map([...document.querySelectorAll('[data-screen]')].map((element) => [element.dataset.screen, element]));
     this.onChange = onChange;
     this.state = null;
@@ -84,8 +87,10 @@ export class Screens {
       this.wipe.className = 'screen-wipe cover';
       await wait(WIPE_TIME);
     }
+    if (!this.still.matches) await loading.show({ instant: true });
     this.show(name);
     if (!this.still.matches) {
+      await loading.finish(this.prepare(name), { instant: true });
       this.wipe.className = 'screen-wipe reveal';
       await wait(WIPE_TIME);
     }

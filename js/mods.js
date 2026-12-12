@@ -1,5 +1,6 @@
+import { navigate, setupPageLoading } from './loading.js';
 import { audio } from './audio.js';
-import { GAME_URL, SHORTCUTS, SORTS, canInstall, getCategories, getMod, getSubcategories, installLink, listMods, normalizeMod, searchMods } from './gamebanana.js';
+import { GAME_URL, SHORTCUTS, SORTS, canInstall, getCategories, getMod, getSubcategories, installLink, listMods, normalizeMod, prefetchMod, prefetchMods, searchMods } from './gamebanana.js';
 import { LINKS } from './config.js';
 import { showHint } from './install.js';
 import { compactNumber, escapeHTML, fileSize, safeUrl, sanitizeHTML, timeAgo } from './util.js';
@@ -123,6 +124,7 @@ async function loadPage(reset) {
     observeReveal(grid);
     state.complete = result.complete || result.mods.length === 0;
     state.page++;
+    if (!state.complete && !state.query) prefetchMods({ category, sort: state.sort, page: state.page, perPage: 15 });
 
     if (grid.children.length === 0) setStatus(state.query ? 'No mods match your search.' : 'No mods here yet.');
   } catch {
@@ -306,7 +308,7 @@ function closeMod(sound = true) {
 
 const backButton = createBackButton(() => {
   if (dialog.open) closeMod(false);
-  else location.assign('./#mods');
+  else navigate('./#mods');
 });
 
 async function setupPicks() {
@@ -382,6 +384,14 @@ function setupEvents() {
     const tile = event.target.closest('[data-mod]');
     if (tile && tile.dataset.mod !== '0') openMod(Number(tile.dataset.mod));
   };
+  const warm = (event) => {
+    const tile = event.target.closest?.('[data-mod]');
+    if (tile) prefetchMod(Number(tile.dataset.mod));
+  };
+  for (const type of ['pointerover', 'touchstart', 'focusin']) {
+    grid.addEventListener(type, warm, { passive: true });
+    document.getElementById('picks-grid').addEventListener(type, warm, { passive: true });
+  }
   grid.addEventListener('click', openFrom);
   document.getElementById('picks-grid').addEventListener('click', openFrom);
 
@@ -433,7 +443,7 @@ searchInput.value = state.query;
 startSite();
 setupEvents();
 sortSelect.disabled = Boolean(state.query);
-setupCategories();
+const firstLoad = Promise.allSettled([setupCategories(), loadPage(true)]);
 setupPicks();
-loadPage(true);
+setupPageLoading(firstLoad);
 if (initial.mod !== null) openMod(initial.mod);
