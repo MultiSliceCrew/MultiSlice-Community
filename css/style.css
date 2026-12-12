@@ -2288,7 +2288,7 @@ body.in-section .footer {
   flex-direction: column;
   gap: 14px;
   height: 100%;
-  padding: 84px 0 24px 22px;
+  padding: 84px 0 24px 34px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
@@ -2456,5 +2456,287 @@ body.in-section .footer {
   .qp-tab,
   .qp-arrow {
     transition: none;
+  }
+}
+
+.online-chip {
+  position: absolute;
+  top: 76px;
+  left: max(16px, env(safe-area-inset-left));
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 14px;
+  font-size: 16px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.72);
+  border: 3px solid #fff;
+  border-radius: 999px;
+  transform: rotate(-1.5deg);
+}
+
+.online-chip[hidden] {
+  display: none;
+}
+
+.online-chip strong {
+  color: #f4e33b;
+}
+
+.online-chip .sep {
+  color: #8f86a8;
+}
+
+.online-chip .dot {
+  width: 10px;
+  height: 10px;
+  background: #43d17a;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #43d17a;
+  animation: online-pulse 2s ease-in-out infinite;
+}
+
+@keyframes online-pulse {
+  50% { opacity: 0.45; }
+}
+
+.qp-friends {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-right: 18px;
+  color: #fff;
+}
+
+.qp-friends[hidden],
+.qp-buttons[hidden] {
+  display: none;
+}
+
+.qp-back {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  font: inherit;
+  font-size: 30px;
+  color: #fff;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.qp-back:hover,
+.qp-back:focus-visible {
+  color: #f4e33b;
+  outline: none;
+}
+
+.qp-code {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 10px;
+  padding: 10px 12px;
+  background: #111;
+  border: 3px solid #fff;
+  border-radius: 10px;
+  transform: rotate(-1deg);
+}
+
+.qp-code span {
+  grid-column: 1;
+  color: #bdb3d6;
+  font-size: 14px;
+}
+
+.qp-code strong {
+  grid-column: 1;
+  color: #f4e33b;
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+.qp-code .qp-mini {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.qp-add {
+  display: flex;
+  gap: 8px;
+}
+
+.qp-add input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 16px;
+  color: #fff;
+  background: #111;
+  border: 3px solid #fff;
+  border-radius: 10px;
+}
+
+.qp-add input:focus {
+  border-color: #f4e33b;
+  outline: none;
+}
+
+.qp-mini {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 18px;
+  color: #000;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px #fff;
+  cursor: pointer;
+}
+
+.qp-mini.wide {
+  padding: 0 14px;
+  background: #f4e33b;
+}
+
+.qp-mini:hover,
+.qp-mini:focus-visible {
+  background: #f4e33b;
+  outline: none;
+}
+
+.qp-mini.armed {
+  color: #fff;
+  background: #e0334a;
+  font-size: 14px;
+}
+
+.qp-mini:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.qp-friends-message {
+  min-height: 1.2em;
+  margin: 0;
+  color: #f4e33b;
+  font-size: 15px;
+}
+
+.qp-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 8px;
+  font-size: 22px;
+  color: #fff;
+}
+
+.qp-section h3 span {
+  padding: 0 8px;
+  font-size: 14px;
+  color: #000;
+  background: #f4e33b;
+  border-radius: 999px;
+}
+
+.qp-section ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qp-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 10px;
+}
+
+.qp-person:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.qp-person-avatar {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+.qp-person-avatar img {
+  width: 40px;
+  height: 40px;
+  background: #5865f2;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.qp-person-avatar i {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 14px;
+  height: 14px;
+  background: #6d6680;
+  border: 3px solid #000;
+  border-radius: 50%;
+}
+
+.qp-person.online .qp-person-avatar i {
+  background: #43d17a;
+}
+
+.qp-person-name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.qp-person-name strong {
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.qp-person-name small {
+  overflow: hidden;
+  color: #bdb3d6;
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.qp-person-actions {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.qp-empty {
+  margin: 0;
+  color: #bdb3d6;
+  font-size: 15px;
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .online-chip {
+    top: 46px;
+    font-size: 13px;
+    padding: 3px 10px;
   }
 }

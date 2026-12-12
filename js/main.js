@@ -7,7 +7,8 @@ import { Screens } from './screens.js';
 import { createBackButton } from './backbutton.js';
 import { setupFeatures } from './features.js';
 import { captureRedirect } from './discord.js';
-import { setupQuickPanel } from './quickpanel.js';
+import { setupOnlineChip, setupQuickPanel } from './quickpanel.js';
+import { startCommunity } from './community.js';
 
 let screens = null;
 let resetTitle = () => {};
@@ -237,6 +238,8 @@ if (window.matchMedia('(pointer: coarse)').matches) document.getElementById('pre
 setupScreens();
 startSite();
 setupFeatures();
+setupOnlineChip();
+startCommunity();
 setupTitle();
 setupEnter();
 setupMenu();

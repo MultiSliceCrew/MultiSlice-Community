@@ -35,6 +35,7 @@ const SHELL_FILES = [
   'js/features.js',
   'js/discord.js',
   'js/quickpanel.js',
+  'js/community.js',
   'media/freeplay-showcase.jpg',
   'media/stage-editor-preview.jpg',
   'css/giscus.css',
