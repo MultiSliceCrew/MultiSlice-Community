@@ -5081,7 +5081,7 @@ html:not(.reorienting) body {
   position: relative;
   display: grid;
   flex: 0 0 56%;
-  grid-template-columns: 1fr minmax(0, 1.6fr) 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
   align-items: end;
   gap: 2%;
   padding: 0 2%;
@@ -5128,6 +5128,8 @@ html:not(.reorienting) body {
 }
 
 .story-media {
+  position: relative;
+  z-index: 1;
   align-self: center;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -5389,5 +5391,110 @@ html:not(.reorienting) body {
 
   .story-hint {
     display: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .topbar {
+    gap: 14px;
+  }
+
+  .brand {
+    flex: none;
+  }
+
+  .topnav {
+    flex: 1;
+    min-width: 0;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, #000 92%, transparent);
+  }
+
+  .topnav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .topnav a {
+    flex: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .dl-note {
+    padding-left: 96px;
+  }
+}
+
+@media (orientation: portrait) and (min-width: 601px) {
+  .story-band {
+    flex-basis: 40%;
+    padding: 18px 6%;
+  }
+
+  .story-bottom {
+    grid-template-rows: auto min(240px, 20svh) auto;
+  }
+
+  .story-weeks {
+    height: min(240px, 20svh);
+  }
+
+  .story-week canvas {
+    max-height: min(70px, 6svh);
+  }
+
+  .story-tracks-box {
+    font-size: 24px;
+  }
+
+  .story-hint {
+    font-size: 17px;
+  }
+
+  .dl {
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .dl-boxes {
+    flex: none;
+  }
+
+  .dl-item {
+    padding: 14px 12px;
+  }
+
+  .dl-icon {
+    width: 84px;
+  }
+
+  .dl-text strong {
+    font-size: 32px;
+  }
+
+  .dl-text span {
+    font-size: 18px;
+  }
+
+  .dl-actions {
+    margin: 12px auto 0;
+  }
+
+  .dl-chairs {
+    height: 40%;
+    opacity: 0.55;
+  }
+
+  .community-grid,
+  .credits-grid {
+    gap: 22px;
+  }
+
+  .fp-list-wrap {
+    height: 46svh;
   }
 }
