@@ -68,6 +68,10 @@
         <p class="lead">Everything from the official game, plus the tools and mods support people kept asking for.</p>
 
         <figure class="showcase reveal">
+          <div id="showcase-tabs" class="chip-row showcase-tabs" role="tablist" aria-label="Previews">
+            <button class="chip active" type="button" role="tab" aria-selected="true" data-clip="freeplay">Freeplay</button>
+            <button class="chip" type="button" role="tab" aria-selected="false" data-clip="stage-editor">New Stage Editor</button>
+          </div>
           <div class="showcase-frame">
             <video id="showcase-video" class="showcase-video" src="media/freeplay-showcase.mp4" poster="media/freeplay-showcase.jpg" muted loop playsinline preload="metadata" aria-label="MultiSlice Freeplay running on a phone"></video>
             <div class="showcase-controls">
@@ -75,7 +79,7 @@
               <button id="showcase-sound" class="showcase-button" type="button" aria-pressed="false">🔇 Sound off</button>
             </div>
           </div>
-          <figcaption>Freeplay in MultiSlice on a phone: the DJ, album art and song list, at 60 FPS.</figcaption>
+          <figcaption id="showcase-caption">Freeplay in MultiSlice on a phone: the DJ, album art and song list, at 60 FPS.</figcaption>
         </figure>
 
         <div class="stat-row reveal">

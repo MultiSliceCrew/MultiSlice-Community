@@ -34,6 +34,7 @@ const SHELL_FILES = [
   'js/clickfx.js',
   'js/features.js',
   'media/freeplay-showcase.jpg',
+  'media/stage-editor-preview.jpg',
   'css/giscus.css',
   'data/mods.json',
   'data/credits.json',

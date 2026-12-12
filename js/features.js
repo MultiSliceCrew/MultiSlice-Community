@@ -1,6 +1,21 @@
 import { audio } from './audio.js';
 import { observeReveal } from './site.js';
 
+const CLIPS = {
+  freeplay: {
+    src: 'media/freeplay-showcase.mp4',
+    poster: 'media/freeplay-showcase.jpg',
+    label: 'MultiSlice Freeplay running on a phone',
+    caption: 'Freeplay in MultiSlice on a phone: the DJ, album art and song list, at 60 FPS.'
+  },
+  'stage-editor': {
+    src: 'media/stage-editor-preview.mp4',
+    poster: 'media/stage-editor-preview.jpg',
+    label: 'Preview of the new MultiSlice Stage Editor',
+    caption: 'Preview of the new Stage Editor: pick a stage from the list, place the characters, swap their variations and edit every property on the side.'
+  }
+};
+
 function setupShowcase() {
   const video = document.getElementById('showcase-video');
   const playButton = document.getElementById('showcase-play');
@@ -60,6 +75,29 @@ function setupShowcase() {
       video.play().catch(() => {});
     }
     updateButtons();
+  });
+
+  const tabs = document.getElementById('showcase-tabs');
+  const caption = document.getElementById('showcase-caption');
+  tabs?.addEventListener('click', (event) => {
+    const tab = event.target.closest('[data-clip]');
+    const clip = tab ? CLIPS[tab.dataset.clip] : null;
+    if (!clip || tab.classList.contains('active')) return;
+    audio.play('scroll', 0.4);
+    for (const other of tabs.querySelectorAll('[data-clip]')) {
+      const active = other === tab;
+      other.classList.toggle('active', active);
+      other.setAttribute('aria-selected', String(active));
+    }
+    const muted = video.muted;
+    video.pause();
+    video.poster = clip.poster;
+    video.src = clip.src;
+    video.setAttribute('aria-label', clip.label);
+    video.muted = muted;
+    if (caption) caption.textContent = clip.caption;
+    wantsPlay = true;
+    sync();
   });
 
   video.addEventListener('play', updateButtons);
