@@ -1,4 +1,5 @@
 import { navigate, setupPageLoading } from './loading.js';
+import { setupDownloads } from './downloads.js';
 import { Atlas, AnimatedSprite } from './atlas.js';
 import { audio } from './audio.js';
 import { listMods, prefetchMod } from './gamebanana.js';
@@ -250,6 +251,7 @@ setupScreens();
 startSite();
 setupPageLoading(document.fonts?.ready);
 setupFeatures();
+setupDownloads();
 setupOnlineChip();
 startCommunity();
 setupTitle();

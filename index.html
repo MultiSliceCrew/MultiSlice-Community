@@ -225,29 +225,54 @@
       </div>
     </section>
 
-    <section id="download" class="content-section dark" data-screen="download">
-      <div class="section-inner">
-        <h2 class="section-title" data-alphabet="Download" data-scale="0.8"></h2>
-        <p class="lead">Get the latest build for your device.</p>
-        <div class="grid download-grid">
-          <a class="card download-card reveal" data-link="releases" href="#" target="_blank" rel="noopener">
-            <span class="platform">Windows</span><span class="arch">64-bit</span>
-          </a>
-          <a class="card download-card reveal" data-link="releases" href="#" target="_blank" rel="noopener">
-            <span class="platform">Linux</span><span class="arch">64-bit</span>
-          </a>
-          <a class="card download-card reveal" data-link="releases" href="#" target="_blank" rel="noopener">
-            <span class="platform">macOS</span><span class="arch">Intel and Apple Silicon</span>
-          </a>
-          <a class="card download-card reveal" data-link="releases" href="#" target="_blank" rel="noopener">
-            <span class="platform">Android</span><span class="arch">ARM64</span>
-          </a>
-          <a class="card download-card reveal" data-link="releases" href="#" target="_blank" rel="noopener">
-            <span class="platform">iOS</span><span class="arch">IPA</span>
-          </a>
+    <section id="download" class="content-section download-section" data-screen="download">
+      <div class="dl" id="dl" data-asset-bg="ui/mods/bg.png">
+        <div class="dl-chairs" aria-hidden="true">
+          <canvas class="dl-chair dl-chair-gf" data-character="gf"></canvas>
+          <canvas class="dl-chair dl-chair-bf" data-character="bf"></canvas>
         </div>
-        <p class="center"><button class="button" type="button" data-install hidden>Install this site as an app</button></p>
-        <p class="note">Want the newest changes? Try a nightly build from <a data-link="actions" href="#" target="_blank" rel="noopener">GitHub Actions</a>, or build it yourself from the <a data-link="github" href="#" target="_blank" rel="noopener">source code</a>.</p>
+        <div class="dl-head">
+          <h2 class="dl-title">Choose your build</h2>
+          <a class="dl-nightly" data-link="actions" href="#" target="_blank" rel="noopener">Nightly builds</a>
+        </div>
+        <p class="dl-hint">Tap to pick, tap again to download</p>
+        <div class="dl-boxes">
+          <div class="dl-box" data-asset-bg="ui/mods/box.png">
+            <h3>Desktop</h3>
+            <div class="dl-list" role="listbox" aria-label="Desktop builds">
+              <button class="dl-item" type="button" role="option" aria-selected="false" data-platform="windows">
+                <span class="dl-icon" data-asset-bg="gameplay/characters/bf/icon-bf.png"></span>
+                <span class="dl-text"><strong>Windows</strong><span>64-bit</span></span>
+              </button>
+              <button class="dl-item" type="button" role="option" aria-selected="false" data-platform="linux">
+                <span class="dl-icon" data-asset-bg="gameplay/characters/pico/icon-pico.png"></span>
+                <span class="dl-text"><strong>Linux</strong><span>64-bit</span></span>
+              </button>
+              <button class="dl-item" type="button" role="option" aria-selected="false" data-platform="macos">
+                <span class="dl-icon single" data-asset-bg="gameplay/characters/gf/icon-gf.png"></span>
+                <span class="dl-text"><strong>macOS</strong><span>Intel and Apple Silicon</span></span>
+              </button>
+            </div>
+          </div>
+          <div class="dl-box" data-asset-bg="ui/mods/box.png">
+            <h3>Mobile</h3>
+            <div class="dl-list" role="listbox" aria-label="Mobile builds">
+              <button class="dl-item" type="button" role="option" aria-selected="false" data-platform="android">
+                <span class="dl-icon" data-asset-bg="gameplay/characters/darnell/icon-darnell.png"></span>
+                <span class="dl-text"><strong>Android</strong><span>ARM64</span></span>
+              </button>
+              <button class="dl-item" type="button" role="option" aria-selected="false" data-platform="ios">
+                <span class="dl-icon" data-asset-bg="gameplay/characters/mom/icon-mom.png"></span>
+                <span class="dl-text"><strong>iOS</strong><span>IPA</span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="dl-actions">
+          <a class="dl-button dl-releases" data-link="releases" href="#" target="_blank" rel="noopener">All releases <span aria-hidden="true">📁</span></a>
+          <a class="dl-button dl-done" id="dl-download" data-link="releases" href="#" target="_blank" rel="noopener">Download <span aria-hidden="true">👍</span></a>
+        </div>
+        <p class="dl-note"><button class="button small" type="button" data-install hidden>Install this site as an app</button> Want the newest changes? Try a nightly build from <a data-link="actions" href="#" target="_blank" rel="noopener">GitHub Actions</a>, or build it from the <a data-link="github" href="#" target="_blank" rel="noopener">source code</a>.</p>
       </div>
     </section>
 

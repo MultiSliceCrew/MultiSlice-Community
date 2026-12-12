@@ -40,6 +40,7 @@ const SHELL_FILES = [
   'js/loading.js',
   'js/animate.js',
   'js/notefall.js',
+  'js/downloads.js',
   'media/freeplay-showcase.jpg',
   'media/stage-editor-preview.jpg',
   'media/bluetooth-controller-preview.jpg',
