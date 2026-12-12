@@ -47,6 +47,7 @@ const SHELL_FILES = [
   'media/bluetooth-controller-preview.jpg',
   'media/mod-menu-preview.jpg',
   'media/chart-editor-preview.jpg',
+  'media/skins-preview.jpg',
   'css/giscus.css',
   'data/mods.json',
   'data/credits.json',
