@@ -36,6 +36,7 @@ const SHELL_FILES = [
   'js/discord.js',
   'js/quickpanel.js',
   'js/community.js',
+  'js/github.js',
   'media/freeplay-showcase.jpg',
   'media/stage-editor-preview.jpg',
   'css/giscus.css',
@@ -116,6 +117,14 @@ self.addEventListener('fetch', (event) => {
 
   if (url.hostname === 'raw.githubusercontent.com' && url.pathname.endsWith('/servers.json')) {
     event.respondWith(networkFirst(request, API));
+    return;
+  }
+
+  if (url.hostname === 'api.github.com' && /^\/(orgs|repos)\/MultiSliceCrew\//.test(url.pathname)) {
+    event.respondWith(networkFirst(request, API).then(async (response) => {
+      trim(API, API_LIMIT);
+      return response;
+    }));
     return;
   }
 

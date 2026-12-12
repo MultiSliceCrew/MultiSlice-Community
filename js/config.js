@@ -24,6 +24,21 @@ export const SERVERS = {
   index: 'https://raw.githubusercontent.com/MultiSliceCrew/MultiSlice-Community/servers-data/servers.json'
 };
 
+export const GITHUB = {
+  org: 'MultiSliceCrew',
+  repos: 8,
+  perRepo: 8,
+  limit: 40,
+  cacheMinutes: 10,
+  branches: {
+    MultiSlice: 'dev',
+    flixel: 'dev',
+    'flixel-addons': 'dev',
+    hxcpp: 'funkin',
+    'multi.assets': 'multislice'
+  }
+};
+
 export const MUSIC = {
   path: 'ui/main-menu/freaky-menu/freaky-menu.ogg',
   bpm: 102

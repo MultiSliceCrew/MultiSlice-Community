@@ -2740,3 +2740,217 @@ body.in-section .footer {
     padding: 3px 10px;
   }
 }
+
+.menu-github {
+  position: absolute;
+  top: 76px;
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.72);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 4px 4px 0 #000;
+  transform: rotate(4deg);
+  transition: transform 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-github:hover,
+.menu-github:focus-visible {
+  color: var(--yellow);
+  border-color: var(--yellow);
+  transform: rotate(-6deg) scale(1.1);
+  outline: none;
+}
+
+.menu-github:active {
+  transform: scale(0.92);
+}
+
+.commit-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 860px;
+  margin: 0 auto 16px;
+}
+
+.commit-filter-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.commit-filter-label select {
+  min-width: min(320px, 70vw);
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: var(--border);
+  border-radius: 8px;
+}
+
+.commit-status {
+  max-width: 860px;
+  margin: 0 auto 16px;
+  padding: 12px 16px;
+  text-align: center;
+  color: var(--muted);
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: var(--radius);
+}
+
+.commit-status[hidden] {
+  display: none;
+}
+
+#github.loading .commit-list {
+  opacity: 0.55;
+}
+
+.commit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.commit {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: 4px 4px 0 #000;
+}
+
+.commit-avatar {
+  width: 40px;
+  height: 40px;
+  background: #2a1d45;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.commit-title {
+  display: block;
+  color: var(--yellow);
+  font-size: 18px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.commit-title:hover {
+  text-decoration: underline;
+}
+
+.commit-body {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.commit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.commit-meta a {
+  color: #fff;
+}
+
+.commit-meta .sep {
+  color: #8f86a8;
+}
+
+.commit-repo {
+  padding: 1px 8px;
+  font: inherit;
+  color: #fff;
+  background: #3a1f6e;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.commit-repo:hover {
+  color: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.commit-branch {
+  padding: 1px 6px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  color: #b9f5c8;
+  background: rgba(67, 209, 122, 0.15);
+  border-radius: 4px;
+}
+
+.commit-sha {
+  padding: 4px 8px;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px solid #fff;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.commit-sha:hover {
+  color: var(--yellow);
+  border-color: var(--yellow);
+}
+
+@media (max-width: 560px) {
+  .menu-github {
+    top: auto;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    width: 50px;
+    height: 50px;
+  }
+
+  .menu-github svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .commit {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .commit-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .commit-sha {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

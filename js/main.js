@@ -9,8 +9,10 @@ import { setupFeatures } from './features.js';
 import { captureRedirect } from './discord.js';
 import { setupOnlineChip, setupQuickPanel } from './quickpanel.js';
 import { startCommunity } from './community.js';
+import { setupGitHub } from './github.js';
 
 let screens = null;
+let github = null;
 let resetTitle = () => {};
 
 async function setupTitle() {
@@ -214,6 +216,7 @@ function setupScreens() {
       document.body.classList.toggle('entered', name !== 'title');
       backButton.setVisible(name !== 'title');
       if (name === 'title') resetTitle();
+      if (name === 'github') github?.show();
       observeReveal();
     }
   });
@@ -234,6 +237,7 @@ function setupScreens() {
 }
 
 const discordReturn = captureRedirect();
+github = setupGitHub();
 if (window.matchMedia('(pointer: coarse)').matches) document.getElementById('press-start').dataset.alphabet = 'Tap to Begin';
 setupScreens();
 startSite();
