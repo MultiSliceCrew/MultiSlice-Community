@@ -1369,7 +1369,7 @@ body.mods-page::after {
   }
 }
 
-@media (orientation: landscape) and (max-height: 540px) {
+@media (orientation: landscape) and (max-height: 620px) {
   html {
     scroll-padding-top: 44px;
   }
@@ -1492,7 +1492,7 @@ body.mods-page::after {
   }
 }
 
-@media (orientation: landscape) and (max-height: 540px) and (max-width: 900px) {
+@media (orientation: landscape) and (max-height: 620px) and (max-width: 900px) {
   .mods-layout {
     grid-template-columns: 1fr;
   }
@@ -1584,7 +1584,7 @@ html.in-maintenance body {
   to { transform: translateX(250%); }
 }
 
-@media (orientation: landscape) and (max-height: 540px) {
+@media (orientation: landscape) and (max-height: 620px) {
   .maintenance-box {
     gap: 8px;
     padding: 16px 20px;
@@ -1725,7 +1725,7 @@ body.in-section .footer {
   display: none !important;
 }
 
-@media (orientation: landscape) and (max-height: 540px) {
+@media (orientation: landscape) and (max-height: 620px) {
   .back-button {
     width: 84px;
   }
@@ -2174,7 +2174,7 @@ body.in-section .footer {
   }
 }
 
-@media (orientation: landscape) and (max-height: 540px) {
+@media (orientation: landscape) and (max-height: 620px) {
   .menu-item .alphabet {
     height: 9svh !important;
   }
@@ -2421,7 +2421,7 @@ body.in-section .footer {
   display: none;
 }
 
-@media (orientation: landscape) and (max-height: 540px) {
+@media (orientation: landscape) and (max-height: 620px) {
   .qp-content {
     padding-top: 52px;
   }
@@ -2733,7 +2733,7 @@ body.in-section .footer {
   font-size: 15px;
 }
 
-@media (orientation: landscape) and (max-height: 540px) {
+@media (orientation: landscape) and (max-height: 620px) {
   .online-chip {
     top: 46px;
     font-size: 13px;
@@ -3030,4 +3030,63 @@ html.loading-pending body {
 
 html.loading-pending body > * {
   visibility: hidden;
+}
+
+@media (orientation: landscape) and (max-height: 620px) {
+  .menu-screen {
+    padding-top: 40px;
+    padding-bottom: 8px;
+  }
+
+  .menu-list {
+    gap: 2px;
+  }
+
+  .menu-item {
+    padding: 2px 14px;
+  }
+
+  .menu-item .alphabet {
+    height: min(9svh, 52px) !important;
+  }
+
+  .menu-hint {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  .menu-socials {
+    top: 50px;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .menu-github,
+  .menu-discord {
+    width: 44px;
+    height: 44px;
+    border-width: 2px;
+    box-shadow: 3px 3px 0 #000;
+  }
+
+  .menu-github svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .menu-discord svg {
+    width: 24px;
+    height: 20px;
+  }
+
+  .qp-tab {
+    left: -50px;
+    width: 72px;
+    height: 72px;
+  }
+
+  .music-toggle {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
 }
