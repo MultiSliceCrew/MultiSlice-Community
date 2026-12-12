@@ -8,7 +8,8 @@ export const DEFAULTS = {
   clickEffects: true,
   motion: 'auto',
   loadingScreen: true,
-  language: 'auto'
+  language: 'auto',
+  installTarget: 'multislice'
 };
 
 function read() {

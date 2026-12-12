@@ -1,11 +1,25 @@
 import { navigate, setupPageLoading } from './loading.js';
 import { audio } from './audio.js';
-import { GAME_URL, SHORTCUTS, SORTS, canInstall, getCategories, getMod, getSubcategories, installLink, listMods, normalizeMod, prefetchMod, prefetchMods, searchMods } from './gamebanana.js';
+import { GAME_URL, PSYCH_ONLINE_SKINS, SHORTCUTS, SORTS, canInstall, getCategories, getMod, getSubcategories, installLink, listMods, normalizeMod, prefetchMod, prefetchMods, searchMods } from './gamebanana.js';
 import { LINKS } from './config.js';
 import { showHint } from './install.js';
 import { compactNumber, escapeHTML, fileSize, safeUrl, sanitizeHTML, timeAgo } from './util.js';
 import { observeReveal, startSite } from './site.js';
 import { createBackButton } from './backbutton.js';
+import { settings } from './settings.js';
+import { t } from './i18n.js';
+
+const ENGINES = [
+  [/psych\s*online/i, 'Psych Online'],
+  [/psych/i, 'Psych Engine'],
+  [/codename/i, 'Codename Engine'],
+  [/nightmare\s*vision/i, 'NightmareVision'],
+  [/kade/i, 'Kade Engine'],
+  [/forever/i, 'Forever Engine'],
+  [/leather/i, 'Leather Engine'],
+  [/fps\s*plus/i, 'FPS Plus'],
+  [/js\s*engine/i, 'JS Engine']
+];
 
 const state = {
   category: null,
@@ -221,7 +235,8 @@ function filesHTML(mod, modUrl) {
   return `<ul class="file-list">${files
     .map((file) => {
       const url = safeUrl(file.url);
-      const install = mod.installable && file.archive && file.id ? `<a class="button small install" href="${escapeHTML(installLink(mod.id, file.id))}" data-install-link>Install</a>` : '';
+      const install = mod.installable && file.archive && file.id ? `<a class="button small install for-multislice" href="${escapeHTML(installLink(mod.id, file.id))}" data-install-link>${escapeHTML(t('install.button'))}</a>` : '';
+      const fnf = mod.installable && file.archive && url ? `<a class="button small install for-fnf" href="${escapeHTML(url)}" rel="noopener nofollow" data-fnf-link>${escapeHTML(t('install.inFnf'))}</a>` : '';
       return `<li>
         <div>
           <strong>${escapeHTML(file.name)}</strong>
@@ -230,6 +245,7 @@ function filesHTML(mod, modUrl) {
         </div>
         <div class="file-actions">
           ${install}
+          ${fnf}
           ${url ? `<a class="button small secondary" href="${escapeHTML(url)}" rel="noopener nofollow">Download</a>` : ''}
         </div>
       </li>`;
@@ -245,22 +261,66 @@ function creditsHTML(credits) {
     .join('')}</div>`;
 }
 
+function modEngine(mod) {
+  if ([mod.rootCategoryId, mod.subCategoryId, mod.categoryId].includes(PSYCH_ONLINE_SKINS)) return 'Psych Online';
+  const text = [mod.category, mod.superCategory, ...mod.tags].join(' ');
+  return ENGINES.find(([pattern]) => pattern.test(text))?.[1] ?? '';
+}
+
+function fnfAllowed(mod) {
+  return modEngine(mod) !== 'Psych Online';
+}
+
+function targetOf(mod) {
+  return fnfAllowed(mod) ? settings.get('installTarget') : 'multislice';
+}
+
+function targetPicker(mod) {
+  if (!mod.installable || !mod.files.some((file) => file.archive)) return '';
+  const target = targetOf(mod);
+  const option = (value) => `<button type="button" class="target-option" data-target="${value}" aria-pressed="${target === value}"${value === 'fnf' && !fnfAllowed(mod) ? ' disabled' : ''}>${escapeHTML(t(`install.${value}`))}</button>`;
+  return `<div class="install-target" role="group" aria-label="${escapeHTML(t('install.to'))}"><span>${escapeHTML(t('install.to'))}</span>${option('multislice')}${option('fnf')}</div>`;
+}
+
 function primaryInstall(mod) {
   if (!mod.installable) return '';
   const file = mod.files.find((candidate) => candidate.archive && candidate.id);
   if (!file) return '';
-  return `<a class="button install big" href="${escapeHTML(installLink(mod.id, file.id))}" data-install-link>▶ Install in MultiSlice</a>`;
+  const url = safeUrl(file.url);
+  return `<a class="button install big for-multislice" href="${escapeHTML(installLink(mod.id, file.id))}" data-install-link>${escapeHTML(t('install.inMultislice'))}</a>${url ? `<a class="button install big for-fnf" href="${escapeHTML(url)}" rel="noopener nofollow" data-fnf-link>${escapeHTML(t('install.inFnf'))}</a>` : ''}`;
 }
 
 function installNote(mod) {
-  if (mod.installable) return '<p class="install-note">Install opens MultiSlice and adds the mod to its Mods menu. You need MultiSlice installed and opened once first.</p>';
-  return '<p class="install-note">This upload isn\'t a mod folder, so it has to be installed by hand.</p>';
+  if (!mod.installable) return `<p class="install-note">${escapeHTML(t('install.manual'))}</p>`;
+  const engine = modEngine(mod);
+  const warning = engine === 'Psych Online' ? t('install.skins') : engine ? t('install.engine').replace('{engine}', engine) : '';
+  const steps = ['install.step1', 'install.step2', 'install.step3', 'install.step4'].map((key) => `<li>${escapeHTML(t(key))}</li>`).join('');
+  return `<p class="install-note for-multislice">${escapeHTML(t('install.noteMultislice'))}</p>
+    <div class="for-fnf">
+      <p class="install-note">${escapeHTML(t('install.noteFnf'))}</p>
+      ${warning ? `<p class="install-warning">${escapeHTML(warning)}</p>` : ''}
+      <ol class="fnf-steps">${steps}</ol>
+    </div>`;
 }
 
 function onInstallClick() {
   audio.play('confirm', 0.6);
-  const download = LINKS.releases ? ' Nothing happened? Get MultiSlice from the Download page first.' : '';
-  showHint(`Opening MultiSlice...${download}`);
+  showHint(t('install.opening') + (LINKS.releases ? t('install.nothing') : ''));
+}
+
+function onFnfClick() {
+  audio.play('confirm', 0.6);
+  showHint(t('install.downloading'));
+  dialog.querySelector('.fnf-steps')?.classList.add('flash');
+}
+
+function setTarget(value) {
+  const detail = dialog.querySelector('.mod-detail');
+  if (!detail || detail.dataset.target === value) return;
+  audio.play('scroll', 0.5);
+  settings.set('installTarget', value);
+  detail.dataset.target = value;
+  for (const option of detail.querySelectorAll('.target-option')) option.setAttribute('aria-pressed', String(option.dataset.target === value));
 }
 
 async function openMod(id) {
@@ -276,7 +336,7 @@ async function openMod(id) {
     const mod = await getMod(id);
     if (!dialog.open) return;
     const url = safeUrl(mod.url);
-    dialogBody.innerHTML = `<article class="mod-detail">
+    dialogBody.innerHTML = `<article class="mod-detail" data-target="${targetOf(mod)}">
       ${galleryHTML(mod.images)}
       <div class="mod-detail-head">
         <div>
@@ -286,6 +346,7 @@ async function openMod(id) {
           ${mod.tags.length ? `<div class="tags">${mod.tags.map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`).join('')}</div>` : ''}
         </div>
         <div class="mod-detail-actions">
+          ${targetPicker(mod)}
           ${primaryInstall(mod)}
           <a class="button secondary" href="${escapeHTML(url)}" target="_blank" rel="noopener">GameBanana</a>
         </div>
@@ -412,6 +473,9 @@ function setupEvents() {
   });
   dialog.addEventListener('click', (event) => {
     if (event.target.closest('[data-install-link]')) onInstallClick();
+    if (event.target.closest('[data-fnf-link]')) onFnfClick();
+    const option = event.target.closest('.target-option');
+    if (option && !option.disabled) setTarget(option.dataset.target);
   });
   dialog.addEventListener('cancel', () => audio.play('cancel', 0.5));
 

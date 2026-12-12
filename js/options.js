@@ -14,6 +14,7 @@ const OPTIONS = [
   { key: 'clickEffects', type: 'bool' },
   { key: 'motion', type: 'enum', values: ['auto', 'full', 'reduced'] },
   { key: 'loadingScreen', type: 'bool' },
+  { key: 'installTarget', type: 'enum', values: ['multislice', 'fnf'] },
   { key: 'language', type: 'enum', values: LANGUAGES.map(([code]) => code) },
   { key: 'reset', type: 'action' }
 ];

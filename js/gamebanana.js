@@ -237,6 +237,9 @@ export async function getMod(id) {
     thumbnail: `${image._sBaseUrl}/${image._sFile220 ?? image._sFile100 ?? image._sFile}`,
     caption: image._sCaption ?? ''
   }));
+  mod.categoryId = data._aCategory?._idRow ?? 0;
+  mod.superCategory = data._aSuperCategory?._sName ?? '';
+  mod.category = data._aCategory?._sName ?? mod.category;
   mod.installable = canInstall([data._aCategory?._idRow, data._aSuperCategory?._idRow, mod.rootCategoryId, categoryId(data._aCategory?._sProfileUrl)]);
   mod.files = (data._aFiles ?? []).map((file) => ({
     id: file._idRow,

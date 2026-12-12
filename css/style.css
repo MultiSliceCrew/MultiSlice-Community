@@ -1346,6 +1346,75 @@ html.still .reveal {
   gap: 8px;
 }
 
+.mod-detail[data-target="multislice"] .for-fnf,
+.mod-detail[data-target="fnf"] .for-multislice {
+  display: none;
+}
+
+.install-target {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  justify-content: flex-end;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.target-option {
+  border: 2px solid #000;
+  border-radius: 8px;
+  padding: 4px 10px;
+  background: var(--purple-dark);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #000;
+}
+
+.target-option[aria-pressed="true"] {
+  background: var(--yellow, #ffd93b);
+  color: #000;
+}
+
+.target-option:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.install-warning {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-left: 4px solid #ff7b7b;
+  background: rgba(255, 123, 123, 0.12);
+  font-size: 14px;
+}
+
+.fnf-steps {
+  margin: 0 0 14px;
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.fnf-steps li + li {
+  margin-top: 4px;
+}
+
+.fnf-steps.flash {
+  animation: steps-flash 0.9s ease-out 2;
+}
+
+@keyframes steps-flash {
+  50% { color: #7cf07c; }
+}
+
+html.still .fnf-steps.flash {
+  animation: none;
+}
+
 .install-note {
   margin: 0 0 12px;
   color: var(--muted);
