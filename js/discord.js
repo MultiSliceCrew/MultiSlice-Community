@@ -43,6 +43,10 @@ export function configured() {
   return Boolean(DISCORD.clientId);
 }
 
+export function token() {
+  return session?.token ?? null;
+}
+
 export function user() {
   return session?.user ?? null;
 }

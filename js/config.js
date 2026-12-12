@@ -15,6 +15,10 @@ export const DISCORD = {
   redirectUri: ''
 };
 
+export const COMMUNITY = {
+  server: ''
+};
+
 export const SERVERS = {
   repo: 'MultiSliceCrew/MultiSlice-Community',
   index: 'https://raw.githubusercontent.com/MultiSliceCrew/MultiSlice-Community/servers-data/servers.json'
