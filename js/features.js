@@ -56,6 +56,8 @@ function readTopics() {
       tag: card.querySelector('.feature-tag')?.textContent.trim() ?? '',
       html: card.querySelector('p')?.innerHTML ?? '',
       icon: CATEGORY_ICONS[card.dataset.category] ?? 'bf',
+      image: card.dataset.image ?? '',
+      imageAlt: card.dataset.imageAlt ?? '',
       video: false
     });
   }
@@ -219,6 +221,7 @@ export function setupFeatures() {
   const textPanel = document.getElementById('fp-text');
   const textTag = document.getElementById('fp-text-tag');
   const textTitle = document.getElementById('fp-text-title');
+  const imagePanel = document.getElementById('fp-image');
   if (!root || !list || !video) return;
 
   const section = root.closest('[data-screen]');
@@ -300,6 +303,7 @@ export function setupFeatures() {
     if (topic === current) return;
     current = topic;
     nameLabel.textContent = topic.name;
+    imagePanel.hidden = true;
     if (topic.video) {
       textPanel.hidden = true;
       video.hidden = false;
@@ -318,9 +322,16 @@ export function setupFeatures() {
       video.load();
       video.hidden = true;
       controls.hidden = true;
-      textPanel.hidden = false;
-      textTag.textContent = topic.tag;
-      textTitle.textContent = topic.name;
+      if (topic.image) {
+        textPanel.hidden = true;
+        imagePanel.src = topic.image;
+        imagePanel.alt = topic.imageAlt;
+        imagePanel.hidden = false;
+      } else {
+        textPanel.hidden = false;
+        textTag.textContent = topic.tag;
+        textTitle.textContent = topic.name;
+      }
       caption.innerHTML = topic.html;
     }
     root.classList.remove('swap');
