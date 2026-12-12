@@ -6,6 +6,8 @@ import { onBeat, onFrame, observeReveal, startSite } from './site.js';
 import { Screens } from './screens.js';
 import { createBackButton } from './backbutton.js';
 import { setupFeatures } from './features.js';
+import { captureRedirect } from './discord.js';
+import { setupQuickPanel } from './quickpanel.js';
 
 let screens = null;
 let resetTitle = () => {};
@@ -123,13 +125,14 @@ function setupMenu() {
     item.addEventListener('focus', () => select(index));
     item.addEventListener('click', (event) => {
       event.preventDefault();
+      if (document.body.classList.contains('panel-open')) return;
       audio.unlock();
       confirm(index);
     });
   });
 
   window.addEventListener('keydown', (event) => {
-    if (screens.state !== 'menu' || busy) return;
+    if (screens.state !== 'menu' || busy || document.body.classList.contains('panel-open')) return;
     if (event.key === 'ArrowDown' || event.key === 's') {
       event.preventDefault();
       select(selected + 1);
@@ -199,15 +202,23 @@ async function setupCredits() {
 }
 
 function setupScreens() {
-  const backButton = createBackButton(() => screens.back());
+  let panel = null;
+  const backButton = createBackButton(() => {
+    if (panel?.isOpen()) panel.close();
+    else screens.back();
+  });
   screens = new Screens({
     onChange: (name) => {
+      panel?.close();
       document.body.classList.toggle('entered', name !== 'title');
       backButton.setVisible(name !== 'title');
       if (name === 'title') resetTitle();
       observeReveal();
     }
   });
+
+  panel = setupQuickPanel({ isActive: () => screens.state === 'menu' });
+  if (discordReturn) panel.open();
 
   window.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' && event.key !== 'Backspace') return;
@@ -221,6 +232,7 @@ function setupScreens() {
   });
 }
 
+const discordReturn = captureRedirect();
 if (window.matchMedia('(pointer: coarse)').matches) document.getElementById('press-start').dataset.alphabet = 'Tap to Begin';
 setupScreens();
 startSite();
