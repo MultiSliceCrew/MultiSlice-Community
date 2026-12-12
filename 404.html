@@ -25,6 +25,8 @@
     import { setupInstall } from './js/install.js';
     import { mountGalaxy, updateGalaxy } from './js/galaxy.js';
     import { createBackButton, updateBackButton } from './js/backbutton.js';
+    import { setupClickEffects } from './js/clickfx.js';
+    setupClickEffects();
     createBackButton(() => location.assign('./'));
     mountGalaxy();
     setupInstall();

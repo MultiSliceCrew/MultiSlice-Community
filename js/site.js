@@ -4,6 +4,7 @@ import { audio } from './audio.js';
 import { setupInstall } from './install.js';
 import { mountGalaxy, pulseGalaxy, updateGalaxy } from './galaxy.js';
 import { updateBackButton } from './backbutton.js';
+import { setupClickEffects } from './clickfx.js';
 
 const frameListeners = new Set();
 const beatListeners = new Set();
@@ -89,6 +90,7 @@ function startLoop() {
 
 export function startSite() {
   mountGalaxy();
+  setupClickEffects();
   applyAssetImages();
   applyLinks();
   mountAlphabet();

@@ -31,6 +31,7 @@ const SHELL_FILES = [
   'js/screens.js',
   'js/backbutton.js',
   'js/servers.js',
+  'js/clickfx.js',
   'css/giscus.css',
   'data/mods.json',
   'data/credits.json',
