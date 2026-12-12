@@ -1,9 +1,11 @@
 import { audio } from './audio.js';
 import { Atlas } from './atlas.js';
+import { AnimateAtlas, AnimatePlayer } from './animate.js';
 
 const VIDEOS = [
   {
     id: 'freeplay',
+    icon: 'bf',
     name: 'Freeplay',
     category: 'gameplay',
     src: 'media/freeplay-showcase.mp4',
@@ -13,6 +15,7 @@ const VIDEOS = [
   },
   {
     id: 'stage-editor',
+    icon: 'darnell',
     name: 'New Stage Editor',
     category: 'editors',
     src: 'media/stage-editor-preview.mp4',
@@ -22,6 +25,7 @@ const VIDEOS = [
   },
   {
     id: 'bluetooth',
+    icon: 'gf',
     name: 'Bluetooth',
     category: 'mobile',
     src: 'media/bluetooth-controller-preview.mp4',
@@ -31,7 +35,14 @@ const VIDEOS = [
   }
 ];
 
-const CAPSULE = 'ui/freeplay/interface/freeplay-capsule/capsule/capsule-bf';
+const STYLES = {
+  bf: { dj: 'ui/freeplay/dj/bf/freeplay-boyfriend', capsule: 'ui/freeplay/interface/freeplay-capsule/capsule/capsule-bf', name: 'Boyfriend' },
+  pico: { dj: 'ui/freeplay/dj/pico/freeplay-pico', capsule: 'ui/freeplay/interface/freeplay-capsule/capsule/capsule-pico', name: 'Pico' }
+};
+const CATEGORY_ICONS = { gameplay: 'bf', mods: 'pico', scripting: 'dad', editors: 'spooky', mobile: 'gf', online: 'mom' };
+const ICON_PATH = 'ui/freeplay/characters/';
+const ICON_SCALE = 2;
+const STAGE_BOTTOM = 720;
 const WHEEL_STEP = 60;
 const SWIPE_STEP = 46;
 
@@ -44,15 +55,16 @@ function readTopics() {
       category: card.dataset.category,
       tag: card.querySelector('.feature-tag')?.textContent.trim() ?? '',
       html: card.querySelector('p')?.innerHTML ?? '',
+      icon: CATEGORY_ICONS[card.dataset.category] ?? 'bf',
       video: false
     });
   }
   return topics;
 }
 
-async function capsuleImages() {
+async function capsuleImages(path) {
   try {
-    const atlas = await Atlas.load(CAPSULE);
+    const atlas = await Atlas.load(path);
     const render = (prefix) => {
       const frame = atlas.animation(prefix)[0];
       if (!frame) return '';
@@ -66,6 +78,132 @@ async function capsuleImages() {
   } catch {
     return null;
   }
+}
+
+class CapsuleIcon {
+  constructor(canvas, character) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext('2d');
+    this.atlas = null;
+    this.frames = [];
+    this.timer = 0;
+    Atlas.load(ICON_PATH + character)
+      .then((atlas) => {
+        this.atlas = atlas;
+        const first = atlas.animation('idle')[0] ?? atlas.frames[0];
+        if (!first) return;
+        canvas.width = first.frameWidth * ICON_SCALE;
+        canvas.height = first.frameHeight * ICON_SCALE;
+        this.ctx.imageSmoothingEnabled = false;
+        this.show(first);
+        canvas.classList.add('ready');
+      })
+      .catch(() => canvas.remove());
+  }
+
+  show(frame) {
+    if (!frame) return;
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    this.ctx.imageSmoothingEnabled = false;
+    this.atlas.drawFrame(this.ctx, frame, 0, 0, ICON_SCALE);
+  }
+
+  confirm() {
+    if (!this.atlas) return;
+    const frames = [...this.atlas.animation('confirm'), ...this.atlas.animation('confirm-hold')];
+    if (frames.length === 0) return;
+    clearInterval(this.timer);
+    let index = 0;
+    this.timer = setInterval(() => {
+      this.show(frames[index]);
+      index++;
+      if (index >= frames.length) {
+        clearInterval(this.timer);
+        setTimeout(() => this.show(this.atlas.animation('idle')[0]), 600);
+      }
+    }, 1000 / 24);
+  }
+}
+
+function setupDJ(root, onConfirm) {
+  const button = document.getElementById('fp-dj');
+  const canvas = button?.querySelector('canvas');
+  if (!button || !canvas) return { confirm() {} };
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const section = root.closest('[data-screen]');
+  let style = 'bf';
+  let player = null;
+  let request = 0;
+  let last = 0;
+  let raf = 0;
+
+  const active = () => !section?.hidden && document.visibilityState === 'visible';
+
+  const tick = (time) => {
+    raf = 0;
+    if (!player || !active()) return;
+    const delta = Math.min(0.1, (time - last) / 1000);
+    last = time;
+    if (!still.matches) player.update(delta);
+    raf = requestAnimationFrame(tick);
+  };
+
+  const run = () => {
+    if (raf || !player || !active()) return;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  };
+
+  const idle = () => player?.play('Idle', { loop: true });
+
+  const load = async (name) => {
+    const id = ++request;
+    button.classList.add('loading');
+    try {
+      const atlas = await AnimateAtlas.load(STYLES[name].dj);
+      if (id !== request) return;
+      player = new AnimatePlayer(canvas, atlas, { maxBottom: STAGE_BOTTOM });
+      if (still.matches) idle();
+      else player.play('Intro', { onEnd: idle });
+      button.classList.remove('loading');
+      run();
+    } catch {
+      if (id === request) button.classList.remove('loading');
+    }
+  };
+
+  button.addEventListener('click', () => {
+    audio.play('confirm', 0.5);
+    style = style === 'bf' ? 'pico' : 'bf';
+    root.dataset.dj = style;
+    const other = style === 'bf' ? 'pico' : 'bf';
+    button.setAttribute('aria-label', `Switch the DJ to ${STYLES[other].name}`);
+    root.dispatchEvent(new CustomEvent('djchange', { detail: style }));
+    load(style);
+  });
+
+  if (section) new MutationObserver(run).observe(section, { attributes: true, attributeFilter: ['hidden'] });
+  document.addEventListener('visibilitychange', run);
+  addEventListener('resize', () => player?.resize());
+
+  root.dataset.dj = style;
+  const start = () => load(style);
+  if (section?.hidden) {
+    const observer = new MutationObserver(() => {
+      if (section.hidden) return;
+      observer.disconnect();
+      start();
+    });
+    observer.observe(section, { attributes: true, attributeFilter: ['hidden'] });
+  } else start();
+
+  return {
+    confirm() {
+      if (!player || still.matches) return;
+      player.play('Confirm', { onEnd: idle });
+      onConfirm?.();
+    }
+  };
 }
 
 export function setupFeatures() {
@@ -98,18 +236,28 @@ export function setupFeatures() {
     capsule.className = 'fp-capsule';
     capsule.setAttribute('role', 'option');
     capsule.dataset.id = topic.id;
-    capsule.innerHTML = `<span class="fp-capsule-name"></span>${topic.video ? '<span class="fp-capsule-badge">▶</span>' : ''}`;
+    capsule.innerHTML = `<canvas class="fp-icon" aria-hidden="true"></canvas><span class="fp-capsule-name"></span>${topic.video ? '<span class="fp-capsule-badge">▶</span>' : ''}`;
     capsule.querySelector('.fp-capsule-name').textContent = topic.name;
     list.append(capsule);
     return capsule;
   });
+  const icons = new Map();
+  const ensureIcons = () => {
+    for (const [i, topic] of topics.entries()) {
+      if (icons.has(i) || capsules[i].hidden || Math.abs(Number(capsules[i].style.getPropertyValue('--offset'))) > 7) continue;
+      icons.set(i, new CapsuleIcon(capsules[i].querySelector('.fp-icon'), topic.icon));
+    }
+  };
 
-  capsuleImages().then((images) => {
-    if (!images?.selected) return;
+  const applyCapsules = async (style) => {
+    const images = await capsuleImages(STYLES[style].capsule);
+    if (!images?.selected || root.dataset.dj !== style) return;
     root.style.setProperty('--capsule-on', `url("${images.selected}")`);
     root.style.setProperty('--capsule-off', `url("${images.idle || images.selected}")`);
     root.classList.add('has-capsules');
-  });
+  };
+  applyCapsules('bf');
+  root.addEventListener('djchange', (event) => applyCapsules(event.detail));
 
   const updateButtons = () => {
     const playing = !video.paused;
@@ -145,6 +293,7 @@ export function setupFeatures() {
       capsule.setAttribute('aria-selected', String(active));
       capsule.tabIndex = -1;
     }
+    ensureIcons();
   };
 
   const showTopic = (topic) => {
@@ -178,6 +327,19 @@ export function setupFeatures() {
     void root.offsetWidth;
     root.classList.add('swap');
     sync();
+  };
+
+  const dj = setupDJ(root);
+
+  const confirmTopic = () => {
+    const index = topics.indexOf(shown[selected]);
+    if (index !== -1) icons.get(index)?.confirm();
+    audio.play('confirm', 0.5);
+    dj.confirm();
+    if (current?.video) {
+      wantsPlay = true;
+      sync();
+    }
   };
 
   const select = (index, sound = true) => {
@@ -218,10 +380,7 @@ export function setupFeatures() {
     const position = shown.indexOf(topics[capsules.indexOf(capsule)]);
     if (position === -1) return;
     if (position === selected) {
-      if (current?.video) {
-        wantsPlay = video.paused;
-        sync();
-      }
+      confirmTopic();
       return;
     }
     select(position);
@@ -285,10 +444,9 @@ export function setupFeatures() {
     } else if (event.key === 'ArrowUp' || event.key === 'w') {
       event.preventDefault();
       select(selected - 1);
-    } else if ((event.key === 'Enter' || event.key === ' ') && event.target === list && current?.video) {
+    } else if ((event.key === 'Enter' || event.key === ' ') && (event.target === list || event.target === document.body)) {
       event.preventDefault();
-      wantsPlay = video.paused;
-      sync();
+      confirmTopic();
     }
   });
 

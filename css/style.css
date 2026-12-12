@@ -3193,9 +3193,10 @@ html.loading-pending body > * {
   justify-content: center;
   gap: 14px;
   min-height: 0;
-  padding: 20px 9% 20px max(22px, env(safe-area-inset-left));
+  padding: 20px 9% 0 max(22px, env(safe-area-inset-left));
   overflow: hidden;
-  background: #ffd863;
+  background: var(--fp-card, #ffd863);
+  transition: background-color 0.3s ease;
   clip-path: polygon(0 0, 100% 0, 91% 100%, 0 100%);
 }
 
@@ -3208,7 +3209,7 @@ html.loading-pending body > * {
   pointer-events: none;
   font-family: 'VCR OSD Mono', var(--font);
   font-size: clamp(26px, 6svh, 48px);
-  color: rgba(254, 164, 0, 0.55);
+  color: var(--fp-card-text, rgba(254, 164, 0, 0.55));
   white-space: nowrap;
   transform: rotate(-6deg);
 }
@@ -3353,9 +3354,9 @@ html.loading-pending body > * {
   gap: 8px;
   width: min(470px, 80%);
   aspect-ratio: 612 / 132;
-  padding: 0 3.5% 0 13%;
+  padding: 0 3.5% 0 21%;
   font-family: '5by7', 'VCR OSD Mono', var(--font);
-  font-size: clamp(15px, 2.1vw, 26px);
+  font-size: clamp(14px, 1.8vw, 23px);
   color: #fff;
   text-align: left;
   text-shadow: 0 0 4px #00ccff, 0 0 10px #00ccff;
@@ -3450,9 +3451,8 @@ html.loading-pending body > * {
   }
 
   .fp-card {
-    padding: 18px;
+    padding: 18px 18px 0;
     clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
-    padding-bottom: 30px;
   }
 
   .fp-preview {
@@ -3504,7 +3504,6 @@ html.loading-pending body > * {
   .fp-card {
     gap: 8px;
     padding-top: 12px;
-    padding-bottom: 74px;
   }
 
   .fp-preview {
@@ -3527,5 +3526,121 @@ html.loading-pending body > * {
 
   .fp-hint {
     display: none;
+  }
+}
+
+.fp-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: flex-end;
+  gap: 14px;
+  min-height: 0;
+  max-height: 44%;
+}
+
+.fp-dj {
+  flex: none;
+  align-self: flex-end;
+  height: clamp(120px, 32svh, 260px);
+  margin: 0 0 0 -8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fp-dj canvas {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+.fp-dj:hover,
+.fp-dj:focus-visible {
+  transform: scale(1.03);
+  outline: none;
+}
+
+.fp-dj:active {
+  transform: scale(0.97);
+}
+
+.fp-dj.loading {
+  opacity: 0.4;
+}
+
+.fp-bottom .fp-info {
+  flex: 1;
+  align-self: center;
+  padding-bottom: 14px;
+}
+
+.fp-icon {
+  position: absolute;
+  top: 50%;
+  left: 6%;
+  width: auto;
+  height: 82%;
+  image-rendering: pixelated;
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fp-icon.ready {
+  opacity: 1;
+}
+
+.freeplay[data-dj='pico'] {
+  --fp-card: #4f4c5a;
+  --fp-card-text: rgba(78, 110, 245, 0.55);
+  --fp-glow: #cc6600;
+}
+
+.freeplay[data-dj='pico'] .fp-info,
+.freeplay[data-dj='pico'] .fp-info h3 {
+  color: #fff;
+}
+
+.freeplay[data-dj='pico'] .fp-info a {
+  color: #8fb3ff;
+}
+
+.freeplay[data-dj='pico'] .fp-capsule.selected {
+  text-shadow: 0 0 4px #cc6600, 0 0 10px #cc9900;
+  filter: drop-shadow(0 0 10px rgba(204, 102, 0, 0.55));
+}
+
+.freeplay[data-dj='pico'] .fp-list-wrap {
+  background-image: url('https://cdn.jsdelivr.net/gh/MultiSliceCrew/multi.assets@multislice/ui/freeplay/backgrounds/pico/week1.png') !important;
+}
+
+body[data-screen='features'] .back-button {
+  left: auto;
+  right: max(10px, env(safe-area-inset-right));
+  bottom: max(64px, calc(env(safe-area-inset-bottom) + 54px));
+}
+
+@media (orientation: portrait), (max-width: 700px) {
+  .fp-bottom {
+    max-height: none;
+  }
+
+  .fp-dj {
+    height: clamp(120px, 38vw, 200px);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 620px) {
+  .fp-dj {
+    height: clamp(100px, 34svh, 200px);
+  }
+
+  .fp-bottom .fp-info {
+    padding-bottom: 8px;
   }
 }
