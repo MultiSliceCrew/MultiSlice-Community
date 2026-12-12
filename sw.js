@@ -54,6 +54,7 @@ const SHELL_FILES = [
   'media/stage-editor-preview.jpg',
   'media/bluetooth-controller-preview.jpg',
   'media/debug-display-system.jpg',
+  'media/debug-display-system-2.jpg',
   'media/mod-menu-preview.jpg',
   'media/chart-editor-preview.jpg',
   'media/skins-preview.jpg',

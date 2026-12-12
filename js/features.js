@@ -1,6 +1,6 @@
 import { still as stillQuery } from './settings.js';
 import { audio } from './audio.js';
-import { Atlas } from './atlas.js';
+import { Atlas, AnimatedSprite } from './atlas.js';
 import { AnimateAtlas, AnimatePlayer } from './animate.js';
 import { NoteFall } from './notefall.js';
 
@@ -30,9 +30,10 @@ const VIDEOS = [
     icon: 'pico',
     name: 'Debug Display',
     category: 'gameplay',
-    src: 'media/debug-display-system.mp4',
-    poster: 'media/debug-display-system.jpg',
-    label: 'The MultiSlice Debug Display in System mode during a song on a phone',
+    clips: [
+      { src: 'media/debug-display-system.mp4', poster: 'media/debug-display-system.jpg', label: 'The MultiSlice Debug Display in System mode during a song on a phone, part 1' },
+      { src: 'media/debug-display-system-2.mp4', poster: 'media/debug-display-system-2.jpg', label: 'The MultiSlice Debug Display in System mode during a song on a phone, part 2' }
+    ],
     caption: 'The Debug Display in System mode during a song: FPS, memory, device, CPU, GPU and VRAM, live on a phone.'
   },
   {
@@ -59,7 +60,7 @@ const WHEEL_STEP = 60;
 const SWIPE_STEP = 46;
 
 function readTopics() {
-  const topics = VIDEOS.map((video) => ({ ...video, video: true }));
+  const topics = VIDEOS.map((video) => ({ ...(video.clips ? video.clips[0] : {}), ...video, clips: video.clips ?? [{ src: video.src, poster: video.poster, label: video.label }], video: true }));
   for (const card of document.querySelectorAll('#feature-grid [data-category]')) {
     topics.push({
       id: `feature-${topics.length}`,
@@ -231,6 +232,8 @@ export function setupFeatures() {
   const controls = document.getElementById('showcase-controls');
   const caption = document.getElementById('showcase-caption');
   const nameLabel = document.getElementById('fp-name');
+  const clipPager = document.getElementById('fp-clips');
+  const clipCount = document.getElementById('fp-clip-count');
   const textPanel = document.getElementById('fp-text');
   const textTag = document.getElementById('fp-text-tag');
   const textTitle = document.getElementById('fp-text-title');
@@ -253,6 +256,7 @@ export function setupFeatures() {
   let current = null;
   let wantsPlay = !still.matches;
   let visible = false;
+  let clip = 0;
 
   const capsules = topics.map((topic) => {
     const capsule = document.createElement('button');
@@ -329,12 +333,8 @@ export function setupFeatures() {
       textPanel.hidden = true;
       video.hidden = false;
       controls.hidden = false;
-      const muted = video.muted;
-      video.pause();
-      video.poster = topic.poster;
-      video.src = topic.src;
-      video.setAttribute('aria-label', topic.label);
-      video.muted = muted;
+      clip = 0;
+      loadClip();
       caption.textContent = topic.caption;
       wantsPlay = !still.matches;
     } else {
@@ -343,6 +343,7 @@ export function setupFeatures() {
       video.load();
       video.hidden = true;
       controls.hidden = true;
+      if (clipPager) clipPager.hidden = true;
       if (topic.image) {
         textPanel.hidden = true;
         imagePanel.src = topic.image;
@@ -361,6 +362,35 @@ export function setupFeatures() {
     updateEffect();
     sync();
   };
+
+  function loadClip() {
+    const source = current.clips[clip];
+    const muted = video.muted;
+    video.pause();
+    video.poster = source.poster;
+    video.src = source.src;
+    video.setAttribute('aria-label', source.label);
+    video.muted = muted;
+    if (clipPager) {
+      clipPager.hidden = current.clips.length < 2;
+      clipCount.textContent = `${clip + 1} / ${current.clips.length}`;
+    }
+  }
+
+  const clipArrows = setupClipArrows(clipPager);
+  const selectClip = (step) => {
+    if (!current?.video || current.clips.length < 2) return;
+    clipArrows.confirm(step < 0 ? 'left' : 'right');
+    audio.play('scroll', 0.4);
+    clip = (clip + step + current.clips.length) % current.clips.length;
+    loadClip();
+    wantsPlay = true;
+    sync();
+  };
+  clipPager?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-step]');
+    if (button) selectClip(Number(button.dataset.step));
+  });
 
   const dj = setupDJ(root);
 
@@ -477,6 +507,12 @@ export function setupFeatures() {
     } else if (event.key === 'ArrowUp' || event.key === 'w') {
       event.preventDefault();
       select(selected - 1);
+    } else if (event.key === 'ArrowLeft' || event.key === 'a') {
+      if (current?.clips?.length > 1) event.preventDefault();
+      selectClip(-1);
+    } else if (event.key === 'ArrowRight' || event.key === 'd') {
+      if (current?.clips?.length > 1) event.preventDefault();
+      selectClip(1);
     } else if ((event.key === 'Enter' || event.key === ' ') && (event.target === list || event.target === document.body)) {
       event.preventDefault();
       confirmTopic();
@@ -517,4 +553,51 @@ export function setupFeatures() {
   video.addEventListener('pause', updateButtons);
 
   select(0, false);
+}
+
+function setupClipArrows(pager) {
+  const sprites = {};
+  let raf = 0;
+  let last = 0;
+  if (pager) {
+    Atlas.load('ui/story-mode/arrows')
+      .then((atlas) => {
+        for (const side of ['left', 'right']) {
+          const canvas = pager.querySelector(`[data-step="${side === 'left' ? -1 : 1}"] canvas`);
+          if (!canvas) continue;
+          const sprite = new AnimatedSprite(canvas, atlas, { idle: atlas.animation(`${side}Idle`), confirm: atlas.animation(`${side}Confirm`) });
+          sprite.play('idle', { loop: true });
+          sprite.update(0);
+          sprites[side] = sprite;
+        }
+        pager.classList.add('has-arrows');
+      })
+      .catch(() => {});
+  }
+  const tick = (time) => {
+    const delta = Math.min(0.1, (time - last) / 1000);
+    last = time;
+    let busy = false;
+    for (const sprite of Object.values(sprites)) {
+      if (sprite.current !== 'confirm') continue;
+      sprite.update(delta);
+      if (sprite.finished) {
+        sprite.play('idle', { loop: true });
+        sprite.update(0);
+      } else busy = true;
+    }
+    raf = busy ? requestAnimationFrame(tick) : 0;
+  };
+  return {
+    confirm(side) {
+      const sprite = sprites[side];
+      if (!sprite || stillQuery.matches) return;
+      sprite.play('confirm');
+      sprite.update(0);
+      if (!raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+    }
+  };
 }
