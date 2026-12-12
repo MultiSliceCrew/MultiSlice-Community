@@ -26,6 +26,16 @@ const VIDEOS = [
     caption: 'Preview of the new Stage Editor: pick a stage from the list, place the characters, swap their variations and edit every property on the side.'
   },
   {
+    id: 'debug-display',
+    icon: 'pico',
+    name: 'Debug Display',
+    category: 'gameplay',
+    src: 'media/debug-display-system.mp4',
+    poster: 'media/debug-display-system.jpg',
+    label: 'The MultiSlice Debug Display in System mode during a song on a phone',
+    caption: 'The Debug Display in System mode during a song: FPS, memory, device, CPU, GPU and VRAM, live on a phone.'
+  },
+  {
     id: 'bluetooth',
     icon: 'gf',
     name: 'Bluetooth',
