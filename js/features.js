@@ -3,6 +3,14 @@ import { audio } from './audio.js';
 import { Atlas, AnimatedSprite } from './atlas.js';
 import { AnimateAtlas, AnimatePlayer } from './animate.js';
 import { NoteFall } from './notefall.js';
+import { showHint } from './install.js';
+import { t } from './i18n.js';
+
+const IDLE_TIME = 2500;
+
+function slug(text) {
+  return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
 
 const VIDEOS = [
   {
@@ -63,7 +71,7 @@ function readTopics() {
   const topics = VIDEOS.map((video) => ({ ...(video.clips ? video.clips[0] : {}), ...video, clips: video.clips ?? [{ src: video.src, poster: video.poster, label: video.label }], video: true }));
   for (const card of document.querySelectorAll('#feature-grid [data-category]')) {
     topics.push({
-      id: `feature-${topics.length}`,
+      id: slug(card.querySelector('h3')?.textContent.trim() ?? '') || `feature-${topics.length}`,
       name: card.querySelector('h3')?.textContent.trim() ?? '',
       category: card.dataset.category,
       tag: card.querySelector('.feature-tag')?.textContent.trim() ?? '',
@@ -234,6 +242,8 @@ export function setupFeatures() {
   const nameLabel = document.getElementById('fp-name');
   const clipPager = document.getElementById('fp-clips');
   const clipCount = document.getElementById('fp-clip-count');
+  const shareButton = document.getElementById('fp-share');
+  const preview = root?.querySelector('.fp-preview');
   const textPanel = document.getElementById('fp-text');
   const textTag = document.getElementById('fp-text-tag');
   const textTitle = document.getElementById('fp-text-title');
@@ -293,6 +303,16 @@ export function setupFeatures() {
     playButton.setAttribute('aria-label', playing ? 'Pause the video' : 'Play the video');
     soundButton.textContent = video.muted ? '🔇 Sound off' : '🔊 Sound on';
     soundButton.setAttribute('aria-pressed', String(!video.muted));
+  };
+
+  let idleTimer = 0;
+  const hideControls = () => {
+    if (current?.video && !video.paused && !preview.querySelector(':focus-visible')) preview.classList.add('controls-hidden');
+  };
+  const wake = () => {
+    preview.classList.remove('controls-hidden');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(hideControls, IDLE_TIME);
   };
 
   const sync = () => {
@@ -531,7 +551,23 @@ export function setupFeatures() {
     sync();
   });
 
+  let wasHidden = false;
+  preview.addEventListener('pointerdown', () => {
+    wasHidden = preview.classList.contains('controls-hidden');
+    wake();
+  });
+  preview.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'mouse') wake();
+  });
+  preview.addEventListener('pointerleave', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(hideControls, 600);
+  });
+  preview.addEventListener('focusin', wake);
+
   video.addEventListener('click', () => {
+    if (wasHidden) return;
     wantsPlay = video.paused;
     sync();
   });
@@ -549,8 +585,63 @@ export function setupFeatures() {
     updateButtons();
   });
 
-  video.addEventListener('play', updateButtons);
-  video.addEventListener('pause', updateButtons);
+  video.addEventListener('play', () => {
+    updateButtons();
+    wake();
+  });
+  video.addEventListener('pause', () => {
+    updateButtons();
+    clearTimeout(idleTimer);
+    preview.classList.remove('controls-hidden');
+  });
+
+  const shareUrl = () => {
+    const url = new URL(location.pathname, location.origin);
+    url.searchParams.set('feature', current.id);
+    if (current.video && current.clips.length > 1 && clip > 0) url.searchParams.set('clip', String(clip + 1));
+    url.hash = 'features';
+    return url.href;
+  };
+  shareButton?.addEventListener('click', async () => {
+    if (!current) return;
+    audio.play('confirm', 0.5);
+    const url = shareUrl();
+    const data = { title: `MultiSlice: ${current.name}`, text: `${current.name} in MultiSlice`, url };
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      try {
+        await navigator.share(data);
+        return;
+      } catch (error) {
+        if (error?.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      showHint(t('features.copied'));
+    } catch {
+      showHint(url);
+    }
+  });
+
+  const params = new URLSearchParams(location.search);
+  const linked = params.get('feature');
+  if (linked) {
+    const target = topics.find((topic) => topic.id === linked);
+    params.delete('feature');
+    const clipParam = Number(params.get('clip'));
+    params.delete('clip');
+    const query = params.toString();
+    history.replaceState(history.state, '', location.pathname + (query ? `?${query}` : '') + location.hash);
+    if (target) {
+      select(shown.indexOf(target), false);
+      if (target.video && clipParam > 1 && clipParam <= target.clips.length) {
+        clip = clipParam - 1;
+        loadClip();
+        sync();
+      }
+      return;
+    }
+  }
 
   select(0, false);
 }
