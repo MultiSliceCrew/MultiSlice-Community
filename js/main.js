@@ -1,5 +1,8 @@
 import { navigate, setupPageLoading } from './loading.js';
 import { setupDownloads } from './downloads.js';
+import { setupOptions } from './options.js';
+import { setupChangelog } from './changelog.js';
+import { setupStory } from './story.js';
 import { Atlas, AnimatedSprite } from './atlas.js';
 import { audio } from './audio.js';
 import { listMods, prefetchMod } from './gamebanana.js';
@@ -93,14 +96,74 @@ function setupMenu() {
   let selected = 0;
   let busy = false;
 
-  const select = (index, sound = true) => {
+  const frame = document.getElementById('menu-frame');
+  const list = menu.querySelector('.menu-list');
+
+  const center = () => {
+    if (!frame || !list || menu.hidden) return;
+    const area = frame.clientHeight;
+    const height = list.offsetHeight;
+    const scrolling = height > area;
+    frame.classList.toggle('scrolling', scrolling);
+    if (!scrolling) {
+      list.style.transform = '';
+      return;
+    }
+    const item = items[selected];
+    const offset = Math.max(area - height - 12, Math.min(12, area / 2 - (item.offsetTop + item.offsetHeight / 2)));
+    list.style.transform = `translateY(${Math.round(offset)}px)`;
+  };
+
+  const select = (index, sound = true, follow = true) => {
     index = (index + items.length) % items.length;
     if (index === selected && items[index].classList.contains('selected')) return;
     items[selected]?.classList.remove('selected');
     selected = index;
     items[selected].classList.add('selected');
     if (sound) audio.play('scroll', 0.4);
+    if (follow) center();
   };
+
+  let wheel = 0;
+  frame?.addEventListener(
+    'wheel',
+    (event) => {
+      if (!frame.classList.contains('scrolling') || busy) return;
+      event.preventDefault();
+      wheel += event.deltaY;
+      while (Math.abs(wheel) >= 60) {
+        const step = Math.sign(wheel);
+        wheel -= step * 60;
+        select(selected + step);
+      }
+    },
+    { passive: false }
+  );
+  let touchY = null;
+  let moved = 0;
+  let swiped = false;
+  frame?.addEventListener('touchstart', (event) => {
+    touchY = event.touches[0].clientY;
+    moved = 0;
+    swiped = false;
+  }, { passive: true });
+  frame?.addEventListener('touchmove', (event) => {
+    if (touchY === null || !frame.classList.contains('scrolling') || busy) return;
+    const y = event.touches[0].clientY;
+    moved += touchY - y;
+    touchY = y;
+    while (Math.abs(moved) >= 56) {
+      const step = Math.sign(moved);
+      moved -= step * 56;
+      swiped = true;
+      select(selected + step);
+    }
+  }, { passive: true });
+  frame?.addEventListener('touchend', () => (touchY = null));
+
+  addEventListener('resize', center);
+  new MutationObserver(() => requestAnimationFrame(center)).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
+  new ResizeObserver(() => center()).observe(list);
 
   const confirm = (index) => {
     if (busy) return;
@@ -126,11 +189,15 @@ function setupMenu() {
   };
 
   items.forEach((item, index) => {
-    item.addEventListener('pointerenter', () => select(index));
+    item.addEventListener('pointerenter', (event) => select(index, true, event.pointerType !== 'mouse'));
     item.addEventListener('focus', () => select(index));
     item.addEventListener('click', (event) => {
       event.preventDefault();
       if (document.body.classList.contains('panel-open')) return;
+      if (swiped) {
+        swiped = false;
+        return;
+      }
       audio.unlock();
       confirm(index);
     });
@@ -246,12 +313,15 @@ function setupScreens() {
 
 const discordReturn = captureRedirect();
 github = setupGitHub();
-if (window.matchMedia('(pointer: coarse)').matches) document.getElementById('press-start').dataset.alphabet = 'Tap to Begin';
+if (window.matchMedia('(pointer: coarse)').matches) document.getElementById('press-start').dataset.i18nAlphabet = 'title.tap';
 setupScreens();
 startSite();
 setupPageLoading(document.fonts?.ready);
 setupFeatures();
 setupDownloads();
+setupOptions();
+setupChangelog();
+setupStory();
 setupOnlineChip();
 startCommunity();
 setupTitle();
