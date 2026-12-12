@@ -63,30 +63,131 @@
     <section id="features" class="content-section" data-screen="features" data-asset-bg="ui/main-menu/menu-desat.png">
       <div class="section-inner">
         <h2 class="section-title" data-alphabet="Features" data-scale="0.8"></h2>
-        <div class="grid features-grid">
-          <article class="card reveal">
+        <p class="lead">Everything from the official game, plus the tools and mods support people kept asking for.</p>
+
+        <figure class="showcase reveal">
+          <div class="showcase-frame">
+            <video id="showcase-video" class="showcase-video" src="media/freeplay-showcase.mp4" poster="media/freeplay-showcase.jpg" muted loop playsinline preload="metadata" aria-label="MultiSlice Freeplay running on a phone"></video>
+            <div class="showcase-controls">
+              <button id="showcase-play" class="showcase-button" type="button" aria-label="Pause the video">❚❚</button>
+              <button id="showcase-sound" class="showcase-button" type="button" aria-pressed="false">🔇 Sound off</button>
+            </div>
+          </div>
+          <figcaption>Freeplay in MultiSlice on a phone: the DJ, album art and song list, at 60 FPS.</figcaption>
+        </figure>
+
+        <div class="stat-row reveal">
+          <div class="stat"><strong>5</strong><span>platforms</span></div>
+          <div class="stat"><strong>5</strong><span>script languages</span></div>
+          <div class="stat"><strong>3</strong><span>engines' mods</span></div>
+          <div class="stat"><strong>10+</strong><span>editors</span></div>
+        </div>
+
+        <div id="feature-filters" class="chip-row feature-filters" role="tablist" aria-label="Feature categories">
+          <button class="chip active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="chip" type="button" data-filter="gameplay" role="tab" aria-selected="false">Gameplay</button>
+          <button class="chip" type="button" data-filter="mods" role="tab" aria-selected="false">Mods</button>
+          <button class="chip" type="button" data-filter="scripting" role="tab" aria-selected="false">Scripting</button>
+          <button class="chip" type="button" data-filter="editors" role="tab" aria-selected="false">Editors</button>
+          <button class="chip" type="button" data-filter="mobile" role="tab" aria-selected="false">Mobile</button>
+          <button class="chip" type="button" data-filter="online" role="tab" aria-selected="false">Online</button>
+        </div>
+
+        <div id="feature-grid" class="grid features-grid">
+          <article class="card feature-card reveal" data-category="gameplay">
+            <span class="feature-tag">Gameplay</span>
             <h3>Built on V-Slice</h3>
-            <p>Everything from the official Friday Night Funkin' code, kept up to date, with new menus, shaders and gameplay options on top.</p>
+            <p>The official Friday Night Funkin' code, kept up to date with the newest builds, with new menus and options on top.</p>
           </article>
-          <article class="card reveal">
-            <h3>Play anywhere</h3>
-            <p>Windows, Linux, macOS, Android and iOS, with touch controls, hitboxes and options made for phones.</p>
+          <article class="card feature-card reveal" data-category="gameplay">
+            <span class="feature-tag">Gameplay</span>
+            <h3>New Freeplay and menus</h3>
+            <p>A galaxy and a living city behind Freeplay, a universe warp between menus, and the Quick Panel to jump anywhere.</p>
           </article>
-          <article class="card reveal">
+          <article class="card feature-card reveal" data-category="gameplay">
+            <span class="feature-tag">Gameplay</span>
+            <h3>Character skins</h3>
+            <p>Pick who you play as in Options, Skins. Psych Online skins work too, with pixel and Christmas versions.</p>
+          </article>
+          <article class="card feature-card reveal" data-category="gameplay">
+            <span class="feature-tag">Gameplay</span>
+            <h3>Shaders and 3D</h3>
+            <p>3D models and stages next to the 2D art, and shaders that compile on desktop and phones.</p>
+          </article>
+          <article class="card feature-card reveal" data-category="gameplay">
+            <span class="feature-tag">Gameplay</span>
+            <h3>Anti-Crash</h3>
+            <p>When a mod breaks, the game keeps going when it can and writes a report you can send to its creator.</p>
+          </article>
+          <article class="card feature-card reveal" data-category="mods">
+            <span class="feature-tag">Mods</span>
+            <h3>Psych and Codename mods</h3>
+            <p>Mods made for Psych Engine and Codename Engine are converted when they load, so you can play them without porting.</p>
+          </article>
+          <article class="card feature-card reveal" data-category="mods">
+            <span class="feature-tag">Mods</span>
+            <h3>One-click installs</h3>
+            <p>Press "Install in MultiSlice" on GameBanana or on our <a href="mods.html">Mods page</a> and the mod goes straight into the game.</p>
+          </article>
+          <article class="card feature-card reveal" data-category="mods">
+            <span class="feature-tag">Mods</span>
+            <h3>Mod menu</h3>
+            <p>Turn mods on and off, change their order and install new ones from inside the game. Mods they need come along.</p>
+          </article>
+          <article class="card feature-card reveal" data-category="scripting">
+            <span class="feature-tag">Scripting</span>
             <h3>Script in your language</h3>
             <p>HScript, Lua, Python, JavaScript and MultiScript, all in the same mod.</p>
           </article>
-          <article class="card reveal">
-            <h3>Psych and Codename mods</h3>
-            <p>Play mods made for Psych Engine and Codename Engine, without porting them first.</p>
+          <article class="card feature-card reveal" data-category="scripting">
+            <span class="feature-tag">Scripting</span>
+            <h3>Psych Lua support</h3>
+            <p>Lua scripts written for Psych Engine run with the functions they expect.</p>
           </article>
-          <article class="card reveal">
-            <h3>Editors for everything</h3>
-            <p>Charts, stages, characters, cameras, modcharts, shaders, scripts, music, menus and 3D scenes.</p>
+          <article class="card feature-card reveal" data-category="editors">
+            <span class="feature-tag">Editors</span>
+            <h3>Chart, Camera and Animation</h3>
+            <p>The official editors, improved, and they run on phones and tablets too.</p>
           </article>
-          <article class="card reveal">
-            <h3>3D and online</h3>
-            <p>3D models and stages, online matches, Discord Rich Presence and much more.</p>
+          <article class="card feature-card reveal" data-category="editors">
+            <span class="feature-tag">Editors</span>
+            <h3>Stage Editor</h3>
+            <p>Build stages with a grid, snapping, alignment tools, a galaxy background and a 3D panel for depth and models.</p>
+          </article>
+          <article class="card feature-card reveal" data-category="editors">
+            <span class="feature-tag">Editors</span>
+            <h3>More editors</h3>
+            <p>Modcharts, shaders, scripts, music, menus, note skins, players, cutscenes and 3D scenes.</p>
+          </article>
+          <article class="card feature-card reveal" data-category="mobile">
+            <span class="feature-tag">Mobile</span>
+            <h3>Made for phones</h3>
+            <p>Touch controls and hitboxes, a back button like the game's, and options made for small screens.</p>
+          </article>
+          <article class="card feature-card reveal" data-category="mobile">
+            <span class="feature-tag">Mobile</span>
+            <h3>Light on your phone</h3>
+            <p>Textures are compressed for phone GPUs, so songs load faster and use less memory.</p>
+          </article>
+          <article class="card feature-card reveal" data-category="mobile">
+            <span class="feature-tag">Mobile</span>
+            <h3>Controllers and haptics</h3>
+            <p>Connect Bluetooth controllers from the game, and feel the notes with vibration.</p>
+          </article>
+          <article class="card feature-card reveal" data-category="online">
+            <span class="feature-tag">Online</span>
+            <h3>Online matches</h3>
+            <p>Play against friends or anyone online from the Online menu.</p>
+          </article>
+          <article class="card feature-card reveal" data-category="online">
+            <span class="feature-tag">Online</span>
+            <h3>Discord and Spotify</h3>
+            <p>Show what you're playing on Discord, and play your own music in the menus with Spotify.</p>
+          </article>
+          <article class="card feature-card reveal" data-category="online">
+            <span class="feature-tag">Online</span>
+            <h3>Cloud backups</h3>
+            <p>Back up your save and mods to Google Drive and bring them to another device.</p>
           </article>
         </div>
       </div>

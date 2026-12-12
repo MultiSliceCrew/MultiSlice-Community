@@ -32,6 +32,8 @@ const SHELL_FILES = [
   'js/backbutton.js',
   'js/servers.js',
   'js/clickfx.js',
+  'js/features.js',
+  'media/freeplay-showcase.jpg',
   'css/giscus.css',
   'data/mods.json',
   'data/credits.json',
@@ -90,6 +92,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin === self.location.origin && url.pathname.endsWith('/version.json')) return;
+  if (url.origin === self.location.origin && (request.headers.has('range') || url.pathname.endsWith('.mp4') || url.pathname.endsWith('.webm'))) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirst(request, SHELL, 'offline.html'));

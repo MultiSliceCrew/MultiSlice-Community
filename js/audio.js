@@ -54,10 +54,25 @@ class SiteAudio {
     requestAnimationFrame(step);
   }
 
+  suspend(owner) {
+    this.holds ??= new Set();
+    this.holds.add(owner);
+    this.music.pause();
+  }
+
+  release(owner) {
+    if (!this.holds?.delete(owner) || this.holds.size > 0) return;
+    if (this.enabled && this.unlocked) this.startMusic();
+  }
+
+  get suspended() {
+    return (this.holds?.size ?? 0) > 0;
+  }
+
   toggle() {
     this.enabled = !this.enabled;
     writeSetting(this.enabled);
-    if (this.enabled && this.unlocked) this.startMusic();
+    if (this.enabled && this.unlocked && !this.suspended) this.startMusic();
     else this.music.pause();
     for (const listener of this.listeners) listener(this.enabled);
   }

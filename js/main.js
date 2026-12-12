@@ -5,6 +5,7 @@ import { escapeHTML, safeUrl, compactNumber } from './util.js';
 import { onBeat, onFrame, observeReveal, startSite } from './site.js';
 import { Screens } from './screens.js';
 import { createBackButton } from './backbutton.js';
+import { setupFeatures } from './features.js';
 
 let screens = null;
 let resetTitle = () => {};
@@ -223,6 +224,7 @@ function setupScreens() {
 if (window.matchMedia('(pointer: coarse)').matches) document.getElementById('press-start').dataset.alphabet = 'Tap to Begin';
 setupScreens();
 startSite();
+setupFeatures();
 setupTitle();
 setupEnter();
 setupMenu();
