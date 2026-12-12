@@ -9,6 +9,12 @@ export const LINKS = {
   discord: ''
 };
 
+export const DISCORD = {
+  clientId: '1577022886256975993',
+  scopes: ['identify'],
+  redirectUri: ''
+};
+
 export const SERVERS = {
   repo: 'MultiSliceCrew/MultiSlice-Community',
   index: 'https://raw.githubusercontent.com/MultiSliceCrew/MultiSlice-Community/servers-data/servers.json'
