@@ -5,6 +5,7 @@ import { setupInstall } from './install.js';
 import { mountGalaxy, pulseGalaxy, updateGalaxy } from './galaxy.js';
 import { updateBackButton } from './backbutton.js';
 import { setupClickEffects } from './clickfx.js';
+import { setupOrientation } from './orientation.js';
 
 const frameListeners = new Set();
 const beatListeners = new Set();
@@ -89,6 +90,7 @@ function startLoop() {
 }
 
 export function startSite() {
+  setupOrientation();
   mountGalaxy();
   setupClickEffects();
   applyAssetImages();

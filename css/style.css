@@ -4067,3 +4067,12 @@ body[data-screen='features'] .back-button {
     display: none;
   }
 }
+
+html.reorienting body {
+  opacity: 0;
+  transition: opacity 0.11s linear;
+}
+
+html:not(.reorienting) body {
+  transition: opacity 0.18s linear;
+}
