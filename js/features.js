@@ -1,6 +1,7 @@
 import { audio } from './audio.js';
 import { Atlas } from './atlas.js';
 import { AnimateAtlas, AnimatePlayer } from './animate.js';
+import { NoteFall } from './notefall.js';
 
 const VIDEOS = [
   {
@@ -57,6 +58,7 @@ function readTopics() {
       html: card.querySelector('p')?.innerHTML ?? '',
       icon: CATEGORY_ICONS[card.dataset.category] ?? 'bf',
       image: card.dataset.image ?? '',
+      effect: card.dataset.effect ?? '',
       imageAlt: card.dataset.imageAlt ?? '',
       video: false
     });
@@ -222,6 +224,14 @@ export function setupFeatures() {
   const textTag = document.getElementById('fp-text-tag');
   const textTitle = document.getElementById('fp-text-title');
   const imagePanel = document.getElementById('fp-image');
+  const notesCanvas = document.getElementById('fp-notes');
+  const noteFall = notesCanvas ? new NoteFall(notesCanvas) : null;
+  const updateEffect = () => {
+    if (!noteFall) return;
+    const on = current?.effect === 'notes' && !section?.hidden && document.visibilityState === 'visible';
+    if (on) noteFall.start();
+    else noteFall.stop();
+  };
   if (!root || !list || !video) return;
 
   const section = root.closest('[data-screen]');
@@ -337,6 +347,7 @@ export function setupFeatures() {
     root.classList.remove('swap');
     void root.offsetWidth;
     root.classList.add('swap');
+    updateEffect();
     sync();
   };
 
@@ -465,8 +476,8 @@ export function setupFeatures() {
     visible = entries[0].isIntersecting;
     sync();
   }, { threshold: 0.35 }).observe(root.querySelector('.fp-preview'));
-  if (section) new MutationObserver(sync).observe(section, { attributes: true, attributeFilter: ['hidden'] });
-  document.addEventListener('visibilitychange', sync);
+  if (section) new MutationObserver(() => { sync(); updateEffect(); }).observe(section, { attributes: true, attributeFilter: ['hidden'] });
+  document.addEventListener('visibilitychange', () => { sync(); updateEffect(); });
 
   playButton.addEventListener('click', () => {
     wantsPlay = video.paused;

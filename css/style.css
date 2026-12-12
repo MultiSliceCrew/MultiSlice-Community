@@ -3347,8 +3347,24 @@ html.loading-pending body > * {
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.25), transparent 30%);
 }
 
+.fp-notes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.fp-notes.active {
+  opacity: 0.8;
+}
+
 .fp-list {
   position: absolute;
+  z-index: 1;
   inset: 0;
   outline: none;
   touch-action: none;
