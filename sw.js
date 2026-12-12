@@ -39,6 +39,7 @@ const SHELL_FILES = [
   'js/github.js',
   'media/freeplay-showcase.jpg',
   'media/stage-editor-preview.jpg',
+  'media/bluetooth-controller-preview.jpg',
   'css/giscus.css',
   'data/mods.json',
   'data/credits.json',

@@ -13,6 +13,12 @@ const CLIPS = {
     poster: 'media/stage-editor-preview.jpg',
     label: 'Preview of the new MultiSlice Stage Editor',
     caption: 'Preview of the new Stage Editor: pick a stage from the list, place the characters, swap their variations and edit every property on the side.'
+  },
+  bluetooth: {
+    src: 'media/bluetooth-controller-preview.mp4',
+    poster: 'media/bluetooth-controller-preview.jpg',
+    label: 'Preview of Bluetooth controller support in MultiSlice on a phone',
+    caption: 'Bluetooth controllers on a phone: the game shows when an Xbox controller connects, with a button to disconnect it, and you play the song with the controller.'
   }
 };
 
