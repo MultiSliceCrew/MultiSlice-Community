@@ -143,7 +143,7 @@ export class AnimateAtlas {
       if (shaded) ctx.filter = `brightness(${color.shade})`;
       if (sprite.rotated) {
         ctx.transform(0, -1, 1, 0, 0, sprite.w);
-        ctx.drawImage(this.image, sprite.x, sprite.y, sprite.h, sprite.w, 0, 0, sprite.h, sprite.w);
+        ctx.drawImage(this.image, sprite.x, sprite.y, sprite.w, sprite.h, 0, 0, sprite.w, sprite.h);
       } else {
         ctx.drawImage(this.image, sprite.x, sprite.y, sprite.w, sprite.h, 0, 0, sprite.w, sprite.h);
       }
