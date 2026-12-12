@@ -6,7 +6,7 @@ export const LINKS = {
   actions: 'https://github.com/MultiSliceCrew/MultiSlice/actions',
   organization: 'https://github.com/MultiSliceCrew',
   issues: 'https://github.com/MultiSliceCrew/MultiSlice/issues',
-  discord: ''
+  discord: 'https://discord.gg/yzvJ9E64u6'
 };
 
 export const DISCORD = {

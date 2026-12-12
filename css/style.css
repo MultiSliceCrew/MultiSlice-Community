@@ -2741,11 +2741,19 @@ body.in-section .footer {
   }
 }
 
-.menu-github {
+.menu-socials {
   position: absolute;
   top: 76px;
   right: max(16px, env(safe-area-inset-right));
   z-index: 3;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 12px;
+}
+
+.menu-github,
+.menu-discord {
+  position: relative;
   display: grid;
   place-items: center;
   width: 60px;
@@ -2758,6 +2766,28 @@ body.in-section .footer {
   transform: rotate(4deg);
   transition: transform 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   -webkit-tap-highlight-color: transparent;
+}
+
+.menu-discord {
+  background: #5865f2;
+  transform: rotate(-4deg);
+}
+
+.menu-discord svg {
+  width: 32px;
+  height: 26px;
+}
+
+.menu-discord:hover,
+.menu-discord:focus-visible {
+  color: #fff;
+  border-color: var(--yellow);
+  transform: rotate(6deg) scale(1.1);
+  outline: none;
+}
+
+.menu-discord:active {
+  transform: scale(0.92);
 }
 
 .menu-github:hover,
@@ -2927,16 +2957,31 @@ body.in-section .footer {
 }
 
 @media (max-width: 560px) {
-  .menu-github {
+  .menu-socials {
+    position: relative;
     top: auto;
-    bottom: calc(72px + env(safe-area-inset-bottom));
-    width: 50px;
-    height: 50px;
+    right: auto;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  .menu-github,
+  .menu-discord {
+    width: 46px;
+    height: 46px;
+    border-width: 2px;
+    box-shadow: 3px 3px 0 #000;
   }
 
   .menu-github svg {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .menu-discord svg {
+    width: 24px;
+    height: 19px;
   }
 
   .commit {
