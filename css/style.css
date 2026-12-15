@@ -5498,3 +5498,101 @@ html:not(.reorienting) body {
     height: 46svh;
   }
 }
+
+.vibe-notice {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 28px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  overflow: auto;
+  text-align: center;
+  color: var(--text);
+  font-family: var(--font);
+  background: var(--card);
+  border: var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  animation: vibe-notice-in 0.25s ease-out;
+}
+
+.vibe-notice:not([open]) {
+  display: none;
+}
+
+.vibe-notice::backdrop {
+  background: radial-gradient(ellipse at center, rgba(11, 6, 24, 0.4), rgba(5, 2, 12, 0.92));
+  backdrop-filter: blur(4px);
+}
+
+.vibe-notice.leaving {
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.vibe-notice-badge {
+  padding: 4px 14px;
+  font-size: 20px;
+  color: #000;
+  background: var(--magenta);
+  border: 3px solid #000;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.vibe-notice-title {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.vibe-notice-title canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.vibe-notice-text {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.vibe-notice-more {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.vibe-notice-enter {
+  margin-top: 6px;
+  font: inherit;
+  font-size: 20px;
+  padding: 10px 22px;
+  cursor: pointer;
+}
+
+.vibe-notice-enter:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+@keyframes vibe-notice-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vibe-notice {
+    animation: none;
+  }
+}

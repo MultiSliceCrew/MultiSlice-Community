@@ -4,6 +4,10 @@ import { relabelAlphabet } from './alphabet.js';
 const STRINGS = {
   en: {
     'title.start': 'Press Enter to Begin',
+    'notice.title': 'Heads up',
+    'notice.text': 'MultiSlice is a vibe coded project: most of its code, including this website, was written with the help of AI.',
+    'notice.more': 'Some things may break or act strangely. If you find a bug, please report it on GitHub or Discord.',
+    'notice.enter': 'Enter the site',
     'title.tap': 'Tap to Begin',
     'menu.story': 'Story Mode',
     'menu.download': 'Download',
@@ -87,6 +91,10 @@ const STRINGS = {
   },
   pt: {
     'title.start': 'Aperte Enter para Comecar',
+    'notice.title': 'Aviso',
+    'notice.text': 'A MultiSlice é um projeto vibe coded: a maior parte do código, incluindo este site, foi feita com a ajuda de IA.',
+    'notice.more': 'Algumas coisas podem quebrar ou funcionar de um jeito estranho. Se encontrar um bug, reporte no GitHub ou no Discord.',
+    'notice.enter': 'Entrar no site',
     'title.tap': 'Toque para Comecar',
     'menu.story': 'Story Mode',
     'menu.download': 'Baixar',

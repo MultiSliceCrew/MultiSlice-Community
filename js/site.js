@@ -7,6 +7,7 @@ import { updateBackButton } from './backbutton.js';
 import { setupClickEffects } from './clickfx.js';
 import { setupOrientation } from './orientation.js';
 import { setupLanguage } from './i18n.js';
+import { showVibeNotice } from './vibenotice.js';
 
 const frameListeners = new Set();
 const beatListeners = new Set();
@@ -105,4 +106,5 @@ export function startSite() {
   window.addEventListener('pointerdown', () => audio.unlock(), { once: true });
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
+  showVibeNotice();
 }

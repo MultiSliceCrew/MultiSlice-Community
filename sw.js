@@ -22,6 +22,7 @@ const SHELL_FILES = [
   'js/alphabet.js',
   'js/audio.js',
   'js/site.js',
+  'js/vibenotice.js',
   'js/main.js',
   'js/mods.js',
   'js/gamebanana.js',
