@@ -8,6 +8,7 @@ import { observeReveal, startSite } from './site.js';
 import { createBackButton } from './backbutton.js';
 import { settings } from './settings.js';
 import { t } from './i18n.js';
+import { setupModsGuide } from './modsguide.js';
 
 const ENGINES = [
   [/psych\s*online/i, 'Psych Online'],
@@ -510,4 +511,5 @@ sortSelect.disabled = Boolean(state.query);
 const firstLoad = Promise.allSettled([setupCategories(), loadPage(true)]);
 setupPicks();
 setupPageLoading(firstLoad);
+setupModsGuide(firstLoad);
 if (initial.mod !== null) openMod(initial.mod);

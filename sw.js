@@ -25,6 +25,7 @@ const SHELL_FILES = [
   'js/vibenotice.js',
   'js/main.js',
   'js/mods.js',
+  'js/modsguide.js',
   'js/gamebanana.js',
   'js/util.js',
   'js/install.js',
