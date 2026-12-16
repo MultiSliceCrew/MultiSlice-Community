@@ -1,4 +1,5 @@
 import { mountAlphabet } from './alphabet.js';
+import { loading } from './loading.js';
 
 const VERSION_URL = 'version.json';
 const CHECK_INTERVAL = 5 * 60 * 1000;
@@ -127,12 +128,16 @@ async function applyUpdate(version) {
     return;
   }
   busy = true;
-  showScreen('update', 'Applying the new update to the site...', `Version ${version}`);
+  document.querySelector('dialog[open]')?.close();
+  hideScreen();
+  document.documentElement.classList.add('in-maintenance');
+  await loading.show({ style: 'funkay', caption: `${updateCaption()} ${version}` });
   const started = performance.now();
   const controller = 'serviceWorker' in navigator ? navigator.serviceWorker.controller : null;
   if (controller && workerVersion(controller) !== version) {
     const switching = waitForController(controller);
     const registration = await registerWorker(version);
+    loading.setProgress(0.35);
     if (registration) {
       registration.update().catch(() => {});
       await switching;
@@ -140,8 +145,16 @@ async function applyUpdate(version) {
   } else {
     await registerWorker(version);
   }
+  loading.setProgress(0.9);
   await wait(Math.max(0, MIN_SCREEN_TIME - (performance.now() - started)));
+  loading.setProgress(1);
+  await Promise.race([loading.waitFilled(), wait(1500)]);
   location.reload();
+}
+
+function updateCaption() {
+  const lang = (document.documentElement.lang || navigator.language || 'en').toLowerCase();
+  return lang.startsWith('pt') ? 'Atualizando o site para a versão' : 'Updating the site to version';
 }
 
 function enterMaintenance(info) {

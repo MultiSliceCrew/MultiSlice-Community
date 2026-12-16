@@ -7,6 +7,7 @@ const CHARACTERS = [
   { path: 'ui/loading/characters/gf/gf', offsets: [70, 110], scale: 0.38, weight: 400 }
 ];
 const MIC_STAND = 'ui/loading/mic-stand.png';
+const FUNKAY = 'ui/loading/funkay.png';
 const MIC_SCALE = 0.34;
 const BAR_PAD = 16;
 const FILL_TIME = 0.35;
@@ -62,6 +63,7 @@ class LoadingScreen {
     this.raf = 0;
     this.filled = null;
     this.still = stillQuery;
+    this.coverColor = '#000';
   }
 
   preload() {
@@ -95,7 +97,9 @@ class LoadingScreen {
     this.root.hidden = true;
     this.canvas = document.createElement('canvas');
     this.ctx = this.canvas.getContext('2d');
-    this.root.append(this.canvas);
+    this.caption = document.createElement('p');
+    this.caption.className = 'loading-caption';
+    this.root.append(this.canvas, this.caption);
     document.body.append(this.root);
     addEventListener('resize', () => {
       if (this.active) this.draw();
@@ -106,9 +110,16 @@ class LoadingScreen {
     return this.active;
   }
 
-  async show({ instant = false, progress = 0 } = {}) {
+  async show({ instant = false, progress = 0, style = '', caption = '' } = {}) {
     this.build();
     this.preload();
+    this.root.classList.toggle('funkay', style === 'funkay');
+    this.coverColor = style === 'funkay' ? '#caff4d' : '#000';
+    if (style === 'funkay') this.root.style.backgroundImage = `url("${asset(FUNKAY)}")`;
+    else this.root.style.backgroundImage = '';
+    this.caption.textContent = caption;
+    this.caption.hidden = caption === '';
+    this.root.setAttribute('aria-label', caption || 'Loading');
     const character = pickCharacter();
     this.character = character;
     this.frames = [];
@@ -134,6 +145,17 @@ class LoadingScreen {
     }
     this.draw();
     if (!instant) await wait(FADE_TIME);
+  }
+
+  waitFilled() {
+    if (!this.active || this.display >= 1) return Promise.resolve();
+    return new Promise((resolve) => {
+      const previous = this.filled;
+      this.filled = () => {
+        previous?.();
+        resolve();
+      };
+    });
   }
 
   setProgress(progress) {
@@ -226,7 +248,7 @@ class LoadingScreen {
       ctx.drawImage(this.mic, micX, micY, micWidth, micHeight);
       const barWidth = micWidth + BAR_PAD * scale;
       ctx.globalAlpha = 0.9;
-      ctx.fillStyle = '#000';
+      ctx.fillStyle = this.coverColor;
       ctx.fillRect(micX + (barWidth - BAR_PAD * scale) * this.display, micY, barWidth, micHeight + BAR_PAD * scale);
       ctx.globalAlpha = 1;
     }

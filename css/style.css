@@ -5908,3 +5908,73 @@ html:not(.reorienting) body {
     margin: 0;
   }
 }
+
+.loading-screen.funkay {
+  z-index: 260;
+  background-color: #caff4d;
+  background-position: center 40%;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.loading-caption {
+  position: absolute;
+  left: 16px;
+  bottom: 18px;
+  max-width: min(60%, 520px);
+  margin: 0;
+  padding: 6px 14px;
+  color: #fff;
+  font-family: 'VCR OSD Mono', ui-monospace, monospace;
+  font-size: clamp(14px, 2.2vw, 20px);
+  text-align: left;
+  background: rgba(0, 0, 0, 0.72);
+  border-radius: 6px;
+}
+
+.loading-caption[hidden] {
+  display: none;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .loading-screen.funkay {
+    background-size: 112% auto;
+    background-position: 0 34%;
+  }
+}
+
+@media (max-width: 560px) {
+  .menu-bar {
+    order: 1;
+    height: 56px;
+    margin: 6px -24px 0;
+  }
+
+  .menu-accent {
+    top: 12px;
+  }
+
+  .menu-desc {
+    top: 18px;
+  }
+
+  .menu-socials {
+    order: 2;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 620px) {
+  .menu-bar {
+    height: 52px;
+    margin-bottom: -8px;
+  }
+
+  .menu-accent {
+    top: 12px;
+  }
+
+  .menu-desc {
+    top: 18px;
+    font-size: 16px;
+  }
+}
