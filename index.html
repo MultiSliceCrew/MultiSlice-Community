@@ -54,22 +54,28 @@
   <section id="menu" class="screen menu-screen" data-screen="menu" aria-label="Main menu">
     <div id="menu-bg" class="menu-bg" data-asset-bg="ui/main-menu/menu-bg.png"></div>
     <div id="menu-magenta" class="menu-bg magenta" data-asset-bg="ui/main-menu/menu-bg-magenta.png"></div>
+    <div class="menu-grid" aria-hidden="true"></div>
+    <div class="menu-edges" aria-hidden="true"></div>
     <div class="menu-frame" id="menu-frame">
     <nav class="menu-list" aria-label="Main menu">
-      <a class="menu-item" href="#story" data-alphabet="Story Mode" data-i18n-alphabet="menu.story"></a>
-      <a class="menu-item" href="#download" data-alphabet="Download" data-i18n-alphabet="menu.download"></a>
-      <a class="menu-item" href="#features" data-alphabet="Features" data-i18n-alphabet="menu.features"></a>
-      <a class="menu-item" href="#mods" data-alphabet="Mods" data-i18n-alphabet="menu.mods"></a>
-      <a class="menu-item" href="servers.html" data-alphabet="Servers" data-i18n-alphabet="menu.servers"></a>
-      <a class="menu-item" href="#community" data-alphabet="Community" data-i18n-alphabet="menu.community"></a>
-      <a class="menu-item" href="#changelog" data-alphabet="Changelog" data-i18n-alphabet="menu.changelog"></a>
-      <a class="menu-item" href="docs.html" data-alphabet="Docs" data-i18n-alphabet="menu.docs"></a>
-      <a class="menu-item" href="#faq" data-alphabet="FAQ" data-i18n-alphabet="menu.faq"></a>
-      <a class="menu-item" href="#options" data-alphabet="Options" data-i18n-alphabet="menu.options"></a>
-      <a class="menu-item" href="#credits" data-alphabet="Credits" data-i18n-alphabet="menu.credits"></a>
+      <a class="menu-item" href="#story" data-alphabet="Story Mode" data-i18n-alphabet="menu.story" data-desc="menu.desc.story"></a>
+      <a class="menu-item" href="#download" data-alphabet="Download" data-i18n-alphabet="menu.download" data-desc="menu.desc.download"></a>
+      <a class="menu-item" href="#features" data-alphabet="Features" data-i18n-alphabet="menu.features" data-desc="menu.desc.features"></a>
+      <a class="menu-item" href="#mods" data-alphabet="Mods" data-i18n-alphabet="menu.mods" data-desc="menu.desc.mods"></a>
+      <a class="menu-item" href="servers.html" data-alphabet="Servers" data-i18n-alphabet="menu.servers" data-desc="menu.desc.servers"></a>
+      <a class="menu-item" href="#community" data-alphabet="Community" data-i18n-alphabet="menu.community" data-desc="menu.desc.community"></a>
+      <a class="menu-item" href="#changelog" data-alphabet="Changelog" data-i18n-alphabet="menu.changelog" data-desc="menu.desc.changelog"></a>
+      <a class="menu-item" href="docs.html" data-alphabet="Docs" data-i18n-alphabet="menu.docs" data-desc="menu.desc.docs"></a>
+      <a class="menu-item" href="#faq" data-alphabet="FAQ" data-i18n-alphabet="menu.faq" data-desc="menu.desc.faq"></a>
+      <a class="menu-item" href="#options" data-alphabet="Options" data-i18n-alphabet="menu.options" data-desc="menu.desc.options"></a>
+      <a class="menu-item" href="#credits" data-alphabet="Credits" data-i18n-alphabet="menu.credits" data-desc="menu.desc.credits"></a>
     </nav>
     </div>
-    <p class="menu-hint" data-i18n="menu.hint">↑ ↓ to choose · Enter to pick</p>
+    <div class="menu-bar">
+      <span class="menu-accent" aria-hidden="true"></span>
+      <p class="menu-desc" id="menu-desc" aria-live="polite"></p>
+      <p class="menu-hint" data-i18n="menu.hint">↑ ↓ to choose · Enter to pick</p>
+    </div>
     <div class="menu-socials">
       <a class="menu-discord" data-link="discord" href="https://discord.gg/yzvJ9E64u6" target="_blank" rel="noopener" aria-label="Join our Discord server" title="Join our Discord server"><svg viewBox="0 0 127.14 96.36" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.42 68.42 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.25 105.25 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69Z"/></svg></a>
       <a class="menu-github" href="#github" aria-label="Latest commits on GitHub" title="Latest commits"><svg viewBox="0 0 16 16" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>

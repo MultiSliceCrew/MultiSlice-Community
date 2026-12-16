@@ -9,6 +9,7 @@ import { listMods, prefetchMod } from './gamebanana.js';
 import { escapeHTML, safeUrl, compactNumber } from './util.js';
 import { onBeat, onFrame, observeReveal, startSite } from './site.js';
 import { Screens } from './screens.js';
+import { onLanguage, t } from './i18n.js';
 import { createBackButton } from './backbutton.js';
 import { setupFeatures } from './features.js';
 import { captureRedirect } from './discord.js';
@@ -19,6 +20,7 @@ import { setupGitHub } from './github.js';
 let screens = null;
 let github = null;
 let resetTitle = () => {};
+let playMenuIntro = () => {};
 
 async function setupTitle() {
   const logoCanvas = document.getElementById('title-logo');
@@ -98,6 +100,51 @@ function setupMenu() {
 
   const frame = document.getElementById('menu-frame');
   const list = menu.querySelector('.menu-list');
+  const desc = document.getElementById('menu-desc');
+  const accent = menu.querySelector('.menu-accent');
+  let itemBump = 0;
+  let cameraBump = 0;
+
+  const restart = (element, name) => {
+    if (!element) return;
+    element.classList.remove(name);
+    void element.offsetWidth;
+    element.classList.add(name);
+  };
+
+  const describe = (animate = true) => {
+    const key = items[selected]?.dataset.desc;
+    const text = key ? t(key) : '';
+    if (desc) desc.textContent = text;
+    accent?.classList.toggle('empty', text === '');
+    if (animate) {
+      restart(desc, 'show');
+      restart(accent, 'show');
+    }
+  };
+
+  playMenuIntro = () => {
+    items.forEach((item, index) => item.style.setProperty('--intro-index', String(index)));
+    restart(menu, 'intro');
+    clearTimeout(playMenuIntro.timer);
+    playMenuIntro.timer = setTimeout(() => menu.classList.remove('intro'), 600 + items.length * 40);
+  };
+
+  onBeat((beat) => {
+    if (menu.hidden || busy) return;
+    itemBump = 0.05;
+    if (beat % 2 === 0) cameraBump = 0.012;
+  });
+
+  onFrame((delta) => {
+    if (menu.hidden) return;
+    itemBump += (0 - itemBump) * (1 - Math.exp(-8 * delta));
+    cameraBump += (0 - cameraBump) * (1 - Math.exp(-5 * delta));
+    menu.style.setProperty('--item-bump', itemBump.toFixed(4));
+    menu.style.setProperty('--camera-zoom', (1 + cameraBump).toFixed(4));
+  });
+
+  onLanguage(() => describe(false));
 
   const center = () => {
     if (!frame || !list || menu.hidden) return;
@@ -122,6 +169,8 @@ function setupMenu() {
     items[selected].classList.add('selected');
     if (sound) audio.play('scroll', 0.4);
     if (follow) center();
+    menu.style.setProperty('--menu-scroll', items.length > 1 ? (selected / (items.length - 1) - 0.5).toFixed(3) : '0');
+    describe(sound);
   };
 
   let wheel = 0;
@@ -291,6 +340,7 @@ function setupScreens() {
       document.body.classList.toggle('entered', name !== 'title');
       backButton.setVisible(name !== 'title');
       if (name === 'title') resetTitle();
+      if (name === 'menu') playMenuIntro();
       if (name === 'github') github?.show();
       observeReveal();
     }
