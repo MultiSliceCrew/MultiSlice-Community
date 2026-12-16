@@ -305,11 +305,22 @@
       <div class="opt" id="opt" data-asset-bg="ui/main-menu/menu-desat.png">
         <h2 class="visually-hidden" data-i18n="options.title">Options</h2>
         <div class="opt-frame">
+          <div id="opt-pages" class="opt-pages" role="listbox" aria-label="Options" tabindex="-1"></div>
           <div id="opt-list" class="opt-list" role="listbox" aria-label="Options" tabindex="-1"></div>
         </div>
         <div class="opt-footer">
-          <p id="opt-desc" class="opt-desc" aria-live="polite"></p>
-          <p class="opt-hint" data-i18n="options.hint">↑ ↓ to choose · ← → or Enter to change</p>
+          <p id="opt-desc" class="opt-desc" aria-live="polite" hidden></p>
+          <p class="opt-hint opt-hint-root" data-i18n="options.hintRoot">↑ ↓ to choose · Enter to open</p>
+          <p class="opt-hint opt-hint-page" data-i18n="options.hint">↑ ↓ to choose · ← → or Enter to change</p>
+        </div>
+        <div id="opt-prompt" class="opt-prompt" role="alertdialog" aria-modal="true" aria-labelledby="opt-prompt-text" hidden>
+          <div class="opt-prompt-box">
+            <p id="opt-prompt-text" class="opt-prompt-text" data-i18n="options.resetAsk">Reset every option to default?</p>
+            <div class="opt-prompt-choices">
+              <button class="opt-prompt-choice" type="button" data-choice="0"><span data-alphabet="Yes" data-i18n-alphabet="options.yes" data-scale="0.7"></span></button>
+              <button class="opt-prompt-choice" type="button" data-choice="1"><span data-alphabet="No" data-i18n-alphabet="options.no" data-scale="0.7"></span></button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

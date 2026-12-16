@@ -1,6 +1,6 @@
 import { navigate, setupPageLoading } from './loading.js';
 import { setupDownloads } from './downloads.js';
-import { setupOptions } from './options.js';
+import { optionsBack, setupOptions } from './options.js';
 import { setupChangelog } from './changelog.js';
 import { setupStory } from './story.js';
 import { Atlas, AnimatedSprite } from './atlas.js';
@@ -331,6 +331,7 @@ function setupScreens() {
   let panel = null;
   const backButton = createBackButton(() => {
     if (panel?.isOpen()) panel.close();
+    else if (screens.state === 'options' && optionsBack()) return;
     else screens.back();
   });
   screens = new Screens({
@@ -353,6 +354,10 @@ function setupScreens() {
     if (event.key !== 'Escape' && event.key !== 'Backspace') return;
     if (event.target.closest?.('input, textarea, select, [contenteditable]')) return;
     if (document.querySelector('dialog[open], .maintenance-screen.visible')) return;
+    if (screens.state === 'options' && optionsBack()) {
+      event.preventDefault();
+      return;
+    }
     if (!screens.parent()) return;
     event.preventDefault();
     audio.unlock();
@@ -369,7 +374,12 @@ startSite();
 setupPageLoading(document.fonts?.ready);
 setupFeatures();
 setupDownloads();
-setupOptions();
+setupOptions({
+  exit: () => {
+    audio.play('cancel', 0.6);
+    screens.back();
+  }
+});
 setupChangelog();
 setupStory();
 setupOnlineChip();
