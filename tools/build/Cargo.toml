@@ -1,0 +1,21 @@
+[package]
+name = "site-build"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+
+[dependencies]
+oxc_allocator = "0.158"
+oxc_codegen = "0.158"
+oxc_minifier = "0.158"
+oxc_parser = "0.158"
+oxc_span = "0.158"
+lightningcss = { version = "1.0.0-alpha.72", default-features = false }
+walkdir = "2"
+regex = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4

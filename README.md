@@ -14,6 +14,21 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000. Opening `index.html` as a file won't work, because the scripts are modules.
 
+## Build
+
+`tools/build` is a Rust tool that prepares the site for publishing:
+
+- minifies every script with oxc and every stylesheet with Lightning CSS;
+- adds `<link rel="modulepreload">` for each page's whole import tree, so the browser downloads all modules at once instead of one level at a time;
+- trims whitespace and comments from the HTML;
+- fills the `SHELL_FILES` list in `sw.js` with every page, stylesheet and script, so new files are cached without editing the list.
+
+```sh
+cargo run --release --manifest-path tools/build/Cargo.toml -- . dist
+```
+
+The source files stay readable. On every push to `main`, the `Deploy site` workflow runs the tool and publishes `dist` to GitHub Pages; in the repository settings, Pages has to use **GitHub Actions** as its source.
+
 ## App
 
 The site can be installed as an app (PWA) on Android, iOS, Windows, macOS, Linux and ChromeOS. The "Install app" button shows up in browsers that support it; on iOS it explains how to use "Add to Home Screen".
